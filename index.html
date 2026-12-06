@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aryan Misra · Bioinformatics × Business</title>
+<meta name="description" content="Aryan Misra, M.Tech Bioinformatics student at Delhi Technological University. I turn biomedical data into decisions: healthcare analytics, research and projects.">
+<meta property="og:title" content="Aryan Misra · Bioinformatics × Business">
+<meta property="og:description" content="I turn biomedical data into decisions. Projects, research, experience and CV.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0D0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D0B'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23E4703F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident, editorial. IDEA: raw data becomes a decision.
+   SIGNATURE: a field of data points that, as you scroll, snaps into the bar chart from his obesity-drug project.
+   TYPE: giant grotesk name, italic serif statement, mono-ish labels. COLOUR: near-black, cream, one terracotta accent. */
+:root{--bg:#0B0D0B;--ink:#EFE8DA;--mute:#8E897D;--line:rgba(239,232,218,.14);--acc:#E4703F}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:clip;cursor:none}
+a{color:inherit;text-decoration:none}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:40;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+nav{position:fixed;inset:0 0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:22px 3.2vw;z-index:30;font-size:13px;letter-spacing:.02em}
+nav .mid{text-align:center;color:var(--mute)}
+nav .links{display:flex;gap:26px;justify-content:flex-end}
+nav .links a{position:relative;overflow:hidden;display:inline-block;height:1.5em}
+nav .links a span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+nav .links a span+span{position:absolute;top:100%;left:0;color:var(--acc)}
+nav .links a:hover span{transform:translateY(-100%)}
+nav .me{font-weight:600;display:flex;align-items:center;gap:10px}
+nav .me i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.track{height:360vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:absolute;left:3.2vw;top:19vh;max-width:min(780px,62vw);z-index:2}
+.tag{font-size:12px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;display:flex;gap:14px;align-items:center}
+.tag:before{content:'';width:34px;height:1px;background:var(--mute)}
+.intro h1{font:400 clamp(44px,5.6vw,84px)/1 'Instrument Serif',serif;font-style:italic;letter-spacing:-.015em;margin-top:22px}
+.intro h1 em{font-style:normal;font-family:'Bricolage Grotesque';font-weight:500;letter-spacing:-.04em;font-size:.92em}
+.intro h1 b{color:var(--acc);font-weight:400}
+.intro p{max-width:470px;color:var(--mute);margin-top:26px;font-size:clamp(15px,1.15vw,17px)}
+.meta{position:absolute;right:3.2vw;top:20vh;z-index:2;font-size:12.5px;line-height:1.9;text-align:right;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:500}
+.name{position:absolute;left:0;right:0;bottom:-2.2vw;text-align:center;font:800 18.6vw/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.065em;white-space:nowrap;z-index:1;pointer-events:none}
+.name span{display:inline-block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.line{overflow:hidden;display:block}.line>span{display:block;transform:translateY(110%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.scroll{position:absolute;right:3.2vw;bottom:calc(18.6vw*.78);z-index:2;font-size:12px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+.find{position:absolute;left:3.2vw;top:50%;transform:translateY(-50%);max-width:min(480px,40vw);z-index:2;opacity:0}
+.find .tag{color:var(--acc)}.find .tag:before{background:var(--acc)}
+.find h2{font:800 clamp(38px,4.4vw,66px)/.98 'Bricolage Grotesque';letter-spacing:-.045em;margin:20px 0 18px}
+.find h2 i{font:400 1.1em 'Instrument Serif';font-style:italic;color:var(--acc);letter-spacing:-.01em}
+.find p{color:var(--mute);max-width:420px}
+.find .stats{display:flex;gap:34px;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.find .stats b{display:block;font:500 34px/1 'Bricolage Grotesque';letter-spacing:-.03em;color:var(--ink)}
+.find .stats span{font-size:12px;color:var(--mute)}
+.marq{position:absolute;left:0;right:0;bottom:0;z-index:3;border-top:1px solid var(--line);padding:12px 0;white-space:nowrap;overflow:hidden;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);opacity:0;background:var(--bg)}
+.marq div{display:inline-block;animation:mq 30s linear infinite}
+.marq i{color:var(--acc);font-style:normal;margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);mix-blend-mode:difference;z-index:200;pointer-events:none;transition:width .3s,height .3s,margin .3s}
+.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px}
+.after{min-height:60vh;display:grid;place-items:center;border-top:1px solid var(--line);color:var(--mute);font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.proto{position:fixed;right:3.2vw;top:62px;z-index:60;background:#171A17;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--mute)}
+@media(max-width:820px){html,body{cursor:auto}.cur{display:none}nav{grid-template-columns:1fr 1fr}nav .mid{display:none}nav .links{display:none}
+.intro{max-width:none;right:5vw;top:15vh}.meta{display:none}.find{max-width:none;right:5vw;top:13vh;transform:none}.find .stats{display:none}}
+@media (prefers-reduced-motion:reduce){.name span,.line>span{animation:none;transform:none}.grain{animation:none}}
+
+
+/* EXPERIENCE: cards that stack as you scroll */
+.exp{padding:6vh 3.2vw 10vh;position:relative}
+.exp .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:8vh}
+.exp h2{font:800 clamp(56px,9vw,150px)/.86 'Bricolage Grotesque';letter-spacing:-.06em}
+.exp h2 i{font:400 1.06em 'Instrument Serif';font-style:italic;letter-spacing:-.02em;color:var(--acc)}
+.exp .hd p{max-width:320px;color:var(--mute);font-size:14px;text-align:right}
+.xc{position:sticky;top:calc(11vh + var(--i)*26px);height:max(78vh,600px);margin-bottom:14vh;border:1px solid var(--line);border-radius:24px;background:#121512;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.xc:last-child{margin-bottom:0}
+.xc .xl{padding:clamp(28px,4.6vh,44px) 46px;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.xc .xn{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.xc .xn b{color:var(--acc);font-weight:500}
+.xc h3{font:800 clamp(40px,4.6vw,76px)/.9 'Bricolage Grotesque';letter-spacing:-.05em;margin:clamp(16px,3vh,28px) 0 10px}
+.xc h3 i{font:400 1.08em 'Instrument Serif';font-style:italic;letter-spacing:-.02em;color:var(--acc)}
+.xc .xr{font-size:14px;color:var(--mute)}
+.xc .xd{font:400 clamp(19px,1.55vw,24px)/1.3 'Instrument Serif';font-style:italic;color:#d9d2c4;margin:clamp(14px,2.6vh,26px) 0 20px;max-width:520px}
+.xc ul{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:0}
+.xc li{padding:clamp(8px,1.4vh,13px) 0 clamp(8px,1.4vh,13px) 26px;border-top:1px solid var(--line);font-size:14.5px;color:#cfc8ba;position:relative;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.xc li:before{content:'—';position:absolute;left:0;color:var(--acc)}
+.xc.in li{opacity:1;transform:none}.xc.in li:nth-child(2){transition-delay:.12s}.xc.in li:nth-child(3){transition-delay:.24s}.xc.in li:nth-child(4){transition-delay:.36s}
+.xc .xv{position:relative;display:flex;flex-direction:column;justify-content:center;padding:44px 46px;background:radial-gradient(ellipse at 50% 55%,#1A1F19,#121512 70%)}
+.xc .cap{position:absolute;left:46px;right:46px;bottom:26px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.xc .cap b{color:var(--acc);font-weight:500}
+.xs{display:flex;gap:34px;margin-bottom:34px}.xs div b{display:block;font:700 clamp(30px,2.8vw,44px)/1 'Bricolage Grotesque';letter-spacing:-.04em}.xs div>span{font-size:12px;color:var(--mute)}
+/* 01 waterfall */
+.wf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;height:clamp(170px,32vh,300px);margin-bottom:60px;align-items:stretch}
+.wf .c{position:relative;border-bottom:1px solid rgba(239,232,218,.35)}
+.wf .bar{position:absolute;left:0;right:0;border-radius:6px;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.wf .s .bar{bottom:0;height:100%;background:var(--ink);transform-origin:bottom}
+.wf .k .bar{top:0;height:60%;background:repeating-linear-gradient(135deg,rgba(239,232,218,.22) 0 2px,transparent 2px 9px);border:1px solid rgba(239,232,218,.4);transform-origin:top;transition-delay:.5s}
+.wf .p .bar{bottom:0;height:40%;background:var(--acc);transform-origin:bottom;transition-delay:1s;box-shadow:0 0 40px -6px rgba(228,112,63,.6)}
+.xc.in .wf .bar{transform:none}
+.wf .v{position:absolute;left:0;right:0;text-align:center;font:600 15px 'Space Grotesk';opacity:0;transition:opacity .5s}
+.wf .s .v{top:-28px;transition-delay:.9s}.wf .k .v{top:-28px;transition-delay:1.4s}.wf .p .v{bottom:calc(40% + 10px);transition-delay:1.9s;color:var(--acc)}
+.xc.in .wf .v{opacity:1}
+.wf .l{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wf .dash{position:absolute;left:100%;width:22px;border-top:1px dashed rgba(239,232,218,.45);opacity:0;transition:opacity .5s 1.6s}.xc.in .wf .dash{opacity:1}
+/* 02 plate */
+.plate{position:relative;width:min(340px,80%,40vh);aspect-ratio:1;margin:0 auto;border-radius:50%;border:1.5px solid rgba(239,232,218,.45);box-shadow:inset 0 0 0 10px rgba(239,232,218,.04),inset 0 0 0 11px rgba(239,232,218,.18)}
+.plate i{position:absolute;border-radius:50%;background:rgba(239,232,218,.85);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.plate i.t{background:var(--acc)}
+.xc.in .plate i{transform:scale(1)}
+.plate .ct{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.plate .ct b{font:700 64px/1 'Bricolage Grotesque';letter-spacing:-.04em;text-shadow:0 0 30px #121512,0 0 12px #121512}
+.plate .ct div>span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:30px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.chips span b{color:var(--acc);font-weight:600}
+.xc.in .chips span{opacity:1;transform:none}.xc.in .chips span:nth-child(2){transition-delay:.15s}.xc.in .chips span:nth-child(3){transition-delay:.3s}
+/* 03 school */
+.kids{position:relative;height:clamp(200px,34vh,300px)}
+.kids i{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(239,232,218,.6);background:#121512;transition:left 1.4s cubic-bezier(.7,0,.2,1),top 1.4s cubic-bezier(.7,0,.2,1),background .6s,border-color .6s}
+.kids i.g{transition-delay:calc(var(--k)*.15s + .6s)}
+.xc.in .kids i.g{background:var(--acc);border-color:var(--acc);box-shadow:0 0 24px -4px rgba(228,112,63,.7)}
+.kids .sch{position:absolute;right:4%;top:8%;width:42%;height:84%;border:1.5px dashed rgba(239,232,218,.35);border-radius:16px;transition:border-color .6s 1.6s}
+.xc.in .kids .sch{border-color:var(--acc);border-style:solid}
+.kids .sch span{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.kids .home{position:absolute;left:2%;top:8%;width:46%;height:84%;border:1px solid var(--line);border-radius:16px}
+.kids .home span{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+
+.calx .cw,.calx .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.calx .cw span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:center;padding-bottom:8px}
+.calx .cg i{aspect-ratio:1.5;max-height:7vh;border:1px solid var(--line);border-radius:8px;display:block;transition:background .5s,border-color .5s,box-shadow .5s;transition-delay:calc(var(--d)*70ms + .3s)}
+.xc.in .calx .cg i.c{background:var(--acc);border-color:var(--acc);box-shadow:0 0 18px -6px rgba(228,112,63,.7)}
+.xc.in .calx .cg i.f{border-color:rgba(239,232,218,.7);background:repeating-linear-gradient(135deg,rgba(239,232,218,.3) 0 5px,transparent 5px 10px)}
+.calx .lg{display:flex;gap:22px;margin-top:18px;font-size:12px;color:var(--mute)}.calx .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.calx .lg i.c{background:var(--acc)}.calx .lg i.f{border:1px solid rgba(239,232,218,.7);background:repeating-linear-gradient(135deg,rgba(239,232,218,.3) 0 3px,transparent 3px 6px)}
+.xbig{font:700 clamp(30px,2.8vw,44px)/1 'Bricolage Grotesque';letter-spacing:-.04em;margin-top:26px}.xbig i{font:400 1.05em 'Instrument Serif';font-style:italic;color:var(--acc)}
+@media(max-height:760px) and (min-width:901px){.xc{position:relative;top:0;height:auto;min-height:520px;margin-bottom:28px;transform:none!important;filter:none!important;opacity:1!important}}
+@media(max-width:900px){.xc{position:relative;top:0;height:auto;grid-template-columns:1fr;margin-bottom:28px}.xc .xl{border-right:0;border-bottom:1px solid var(--line)}.xc ul{margin-top:30px}.xc .xv{min-height:420px}}
+
+
+/* RESEARCH: pinned horizontal timeline */
+.rs{position:relative}.rs .pin{height:100vh}.rs .stk{height:220vh;position:relative}
+.rs .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.rs .hd{display:flex;justify-content:space-between;align-items:flex-end;padding:14vh 3.2vw 26px;border-bottom:1px solid var(--line);margin:0 3.2vw;padding-left:0;padding-right:0}
+.rs h2{font:800 clamp(56px,9vw,150px)/.86 'Bricolage Grotesque';letter-spacing:-.06em}
+.rs h2 i{font:400 1.06em 'Instrument Serif';font-style:italic;letter-spacing:-.02em;color:var(--acc)}
+.rs .hd p{max-width:320px;color:var(--mute);font-size:14px;text-align:right}
+.rs .tr{flex:1;display:flex;align-items:center;padding-top:max(80px,9vh)!important;padding-bottom:2vh!important;gap:2.4vw;padding:0 3.2vw;will-change:transform;min-height:0}
+.rc{flex:none;width:min(34vw,520px);height:min(calc(100vh - 220px),480px);cursor:none;border:1px solid var(--line);border-radius:22px;background:#121512;padding:clamp(20px,3.2vh,28px) 30px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:border-color .5s,background .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rc.on{border-color:rgba(228,112,63,.55);background:#151915}
+.rc .yr{position:absolute;right:-10px;bottom:-34px;font:800 170px/1 'Bricolage Grotesque';letter-spacing:-.07em;color:rgba(239,232,218,.035);pointer-events:none;transition:color .6s}
+.rc.on .yr{color:rgba(228,112,63,.08)}
+.rc .ty{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.rc .ty b{color:var(--acc);font-weight:500}
+.rc svg.il{width:120px;height:min(84px,10vh);margin:min(22px,2.4vh) 0 min(14px,1.6vh);fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.rc svg.il .d{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
+.rc svg.il .a{stroke:var(--acc)}
+.rc.seen svg.il .d{stroke-dashoffset:0}
+.rc h3{font:500 clamp(17px,min(1.5vw,2.8vh),24px)/1.2 'Bricolage Grotesque';letter-spacing:-.02em;max-width:95%}
+.rc h3 i{font:400 1.08em 'Instrument Serif';font-style:italic;color:var(--acc)}
+.rc .vn{font-size:13px;color:#cfc8ba;margin-top:10px;line-height:1.5}
+.rc .vn span{color:var(--mute)}
+.rc .ft{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.rc .ft a,.rc .ft button{font:500 12.5px 'Space Grotesk';color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:none;transition:background .3s,color .3s,border-color .3s}
+.rc .ft a:hover,.rc .ft button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rc .ft .pri{border-color:var(--acc);color:var(--acc)}.rc .ft .pri:hover{background:var(--acc);color:#140c08;border-color:var(--acc)}
+.rc.pend{border-style:dashed}
+.rc.pend .tag{display:inline-block;margin-top:14px;font-size:12px;border:1px dashed rgba(228,112,63,.7);color:var(--acc);border-radius:99px;padding:6px 12px;width:max-content}
+.rs .rrl{flex:none;margin:0 calc(3.2vw + 44px) 6vh;position:relative;height:40px}
+.rs .rrl:before{content:'';position:absolute;left:0;right:0;top:9px;border-top:1px solid var(--line)}
+.rs .rrl .fl{position:absolute;left:0;top:8px;height:3px;width:0;background:var(--acc);border-radius:2px;box-shadow:0 0 12px rgba(228,112,63,.6)}
+.rs .rrl .tk{position:absolute;top:2px;transform:translateX(-50%);text-align:center}
+.rs .rrl .tk i{display:block;width:14px;height:14px;margin:0 auto;border-radius:50%;background:#0E100E;border:2px solid var(--line);transition:background .4s,border-color .4s}
+.rs .rrl .tk span{display:block;margin-top:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);white-space:nowrap;transition:color .4s}
+.rs .rrl .tk.on i{background:var(--acc);border-color:var(--acc)}.rs .rrl .tk.on span{color:var(--ink)}
+@media(max-width:900px){.rs{height:auto}.rs .stk{height:auto}.rs .pin{position:relative;height:auto;overflow:visible}.rs .tr{flex-direction:column;transform:none!important;padding:40px 3.2vw}.rc{width:100%;height:auto;min-height:380px}.rs .rrl{display:none}}
+
+/* SELECTED WORK: editorial index, preview card follows the cursor */
+.work{padding:18vh 3.2vw 16vh;position:relative}
+.work .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:26px}
+.work h2{font:800 clamp(56px,9vw,150px)/.86 'Bricolage Grotesque';letter-spacing:-.06em}
+.work h2 i{font:400 1.06em 'Instrument Serif';font-style:italic;letter-spacing:-.02em;color:var(--acc)}
+.work .hd p{max-width:300px;color:var(--mute);font-size:14px;text-align:right}
+.row{display:grid;grid-template-columns:90px 1fr 280px 90px;align-items:center;gap:20px;padding:34px 0;border-bottom:1px solid var(--line);position:relative;cursor:none}
+.row:before{content:'';position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.row>*{position:relative;z-index:1;transition:color .45s,transform .55s cubic-bezier(.7,0,.2,1)}
+.row .n{font-size:13px;color:var(--mute);letter-spacing:.1em}
+.row h3{font:500 clamp(30px,3.9vw,60px)/1 'Bricolage Grotesque';letter-spacing:-.045em}
+.row h3 i{font:400 1.08em 'Instrument Serif';font-style:italic;letter-spacing:-.01em}
+.row .c{font-size:13px;color:var(--mute);line-height:1.5}
+.row .y{font-size:13px;color:var(--mute);text-align:right}
+.row:hover:before{transform:scaleY(1);transform-origin:top}
+.row:hover>*{color:var(--bg)}.row:hover h3{transform:translateX(26px)}.row:hover .n,.row:hover .c,.row:hover .y{color:#4b4840}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+.pv{position:fixed;left:0;top:0;width:300px;height:210px;margin:-105px 0 0 -150px;border-radius:14px;background:#151815;border:1px solid var(--line);z-index:55;pointer-events:none;overflow:hidden;opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.pv.on{opacity:1;transform:scale(1)}
+.pv .sl{position:absolute;inset:0;display:grid;place-items:center;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.pv svg{width:62%;height:auto}
+.pv .cap{position:absolute;left:14px;bottom:11px;font-size:11px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+@media(max-width:820px){.row{grid-template-columns:40px 1fr;padding:24px 0}.row .c,.row .y{grid-column:2}.row .y{text-align:left}.work .hd{flex-direction:column;align-items:flex-start;gap:14px}.work .hd p{text-align:left}.pv{display:none}}
+
+/* CASE STUDY overlay: opens from the clicked row with a clip-path reveal */
+.case{position:fixed;inset:0;z-index:70;background:#0E100E;overflow-y:auto;overscroll-behavior:contain;clip-path:inset(50% 0 50% 0);pointer-events:none;visibility:hidden}
+.case.open{pointer-events:auto;visibility:visible}
+.case .x{position:fixed;right:3.2vw;top:22px;z-index:3;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:9px 16px;background:#0E100E;cursor:none}
+.case::before{content:"";position:sticky;top:0;display:block;height:78px;margin-bottom:-78px;background:linear-gradient(#0E100E 60%,rgba(14,16,14,0));z-index:1;pointer-events:none}
+.case .x:hover{background:var(--ink);color:var(--bg)}
+.cs{padding:120px 3.2vw 80px;max-width:1500px;margin:0 auto}
+.cs .tag{margin-bottom:26px}
+.cs h1{font:800 clamp(56px,9.4vw,160px)/.86 'Bricolage Grotesque';letter-spacing:-.06em}
+.cs h1 i{font:400 1.06em 'Instrument Serif';font-style:italic;color:var(--acc);letter-spacing:-.02em}
+.cs .q{font:400 clamp(26px,2.6vw,40px)/1.15 'Instrument Serif';font-style:italic;color:var(--mute);margin-top:22px}
+.cs .mg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin:56px 0 0}
+.cs .mg span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.cs .mg b{font-weight:500;font-size:15px;line-height:1.45;display:block}
+.cs .btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.cs .btn{border:1px solid var(--ink);border-radius:99px;padding:12px 22px;font-size:14px;transition:background .3s,color .3s}
+.cs .btn:hover{background:var(--ink);color:var(--bg)}.cs .btn.a{background:var(--acc);border-color:var(--acc);color:#140c08}
+.cs .blk{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:80px 0;border-bottom:1px solid var(--line)}
+.cs .blk h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.cs .blk p.lead{font:500 clamp(24px,2.3vw,34px)/1.22 'Bricolage Grotesque';letter-spacing:-.03em;max-width:900px}
+.cs .blk p.lead i{font:400 1.08em 'Instrument Serif';font-style:italic;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.steps div{border-top:1px solid var(--ink);padding-top:16px}
+.steps b{display:block;font:500 13px 'Space Grotesk';color:var(--acc);margin-bottom:10px}
+.steps p{font-size:15px;color:#cfc8ba}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+.nums>div{padding:30px 24px 30px 0;border-bottom:1px solid var(--line)}
+.nums>div:nth-child(-n+3){border-top:1px solid var(--line)}
+.nums b{display:block;white-space:nowrap;font:500 clamp(38px,3.6vw,58px)/1 'Bricolage Grotesque';letter-spacing:-.05em}
+.nums b i{font:400 .9em 'Instrument Serif';font-style:italic;color:var(--acc);letter-spacing:-.02em}
+.nums b small.of{font:400 .62em 'Space Grotesk';letter-spacing:-.01em;color:var(--mute);margin-left:.1em}
+.nums p{font-size:14px;color:var(--mute);margin-top:10px;max-width:300px}
+.chart{border:1px solid var(--line);border-radius:18px;padding:30px;background:#121512}
+.chart h5{font:500 18px 'Bricolage Grotesque';letter-spacing:-.02em}.chart small{color:var(--mute);font-size:13px}
+.chart svg{width:100%;height:auto;margin-top:18px;display:block}
+.lim{list-style:none;padding:0;columns:2;column-gap:40px}
+.lim li{break-inside:avoid;padding:14px 0 14px 26px;border-top:1px solid var(--line);position:relative;color:#cfc8ba;font-size:15px}
+.lim li:before{content:'—';position:absolute;left:0;color:var(--acc)}
+.nextp{display:flex;justify-content:space-between;align-items:flex-end;padding:90px 0 20px;cursor:none}
+.nextp span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.nextp b{font:800 clamp(40px,6vw,96px)/.9 'Bricolage Grotesque';letter-spacing:-.05em;transition:color .3s}
+.nextp:hover b{color:var(--acc)}
+@media(max-width:820px){.cs .mg{grid-template-columns:1fr 1fr}.cs .blk{grid-template-columns:1fr;gap:20px;padding:56px 0}.steps,.nums{grid-template-columns:1fr}.nums>div:nth-child(-n+3){border-top:0}.lim{columns:1}}
+
+/* case 01: motion layer */
+.cs h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}.cs h1 .ln>span{display:block;transform:translateY(105%)}
+.case.open h1 .ln>span{transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transform:none}.case.open h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.cs .cr{opacity:0;transform:translateY(24px)}.case.open .cr{opacity:1;transform:none;transition:opacity .9s .45s,transform .9s .45s cubic-bezier(.2,.8,.2,1)}
+.case.open .mg.cr{transition-delay:.6s}.case.open .btns.cr{transition-delay:.72s}
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.nums .rv:nth-child(3n+2){transition-delay:.1s}.nums .rv:nth-child(3n){transition-delay:.2s}
+.btn{display:inline-block;transition:background .3s,color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}.btn span{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tick{margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;font:500 clamp(22px,2.4vw,36px) 'Bricolage Grotesque';letter-spacing:-.03em}
+.tick div{display:inline-block;animation:mq 26s linear infinite}.tick i{font-style:normal;color:var(--acc);margin:0 26px;font-size:.6em;vertical-align:middle}
+.pipe{height:240vh;position:relative;border-bottom:1px solid var(--line)}
+.pipe .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.pipe h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:46px}
+.rail{height:2px;background:var(--line);position:relative;margin-bottom:34px}.rail .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.pipe .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.pipe .steps>div{opacity:.22;transform:translateY(20px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.pipe .steps>div.on{opacity:1;transform:none}
+.pipe .steps svg{width:54px;height:54px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.pipe .steps>div.on svg{stroke-dashoffset:0;stroke:var(--acc)}
+.pipe b{display:block;font:500 clamp(26px,2.4vw,36px)/1 'Bricolage Grotesque';letter-spacing:-.04em;margin-bottom:14px}
+.pipe p{font-size:15px;color:#cfc8ba;max-width:300px}
+.chh{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.tg{display:flex;border:1px solid var(--line);border-radius:99px;padding:4px}
+.tg button{font:500 13px 'Space Grotesk';color:var(--mute);background:none;border:0;border-radius:99px;padding:8px 14px;cursor:none;transition:background .3s,color .3s}
+.tg button.on{background:var(--ink);color:var(--bg)}
+.bars2{display:flex;gap:12%;align-items:flex-end;height:320px;margin-top:34px;padding:0 6%;border-bottom:1px solid rgba(239,232,218,.35);position:relative}
+.bars2 .g{flex:1;display:flex;gap:10px;align-items:flex-end;height:100%;position:relative}
+.bars2 .g span{position:absolute;left:0;right:0;top:100%;text-align:center;padding-top:12px;font-weight:500}
+.bars2 .g.in span{color:var(--acc)}
+.bars2 .b{flex:1;height:0;background:var(--ink);border-radius:6px 6px 0 0;transition:height 1.2s cubic-bezier(.2,.8,.2,1),flex .6s,opacity .5s,filter .3s;cursor:none}
+.bars2 .b.h{background:rgba(239,232,218,.35)}.bars2 .g.in .b.t{background:var(--acc)}.bars2 .g.in .b.h{background:rgba(228,112,63,.5)}
+.bars2 .b:hover{filter:brightness(1.25)}
+.bars2 .b.off{flex:0;opacity:0}
+.chart{position:relative;padding-bottom:56px}
+.tt{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .2s;z-index:80;white-space:nowrap}
+.scrub span{transition:color .3s;color:rgba(239,232,218,.16)}.scrub span.lit{color:var(--ink)}.scrub span.acc.lit{color:var(--acc);font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-.01em}
+@media(max-width:820px){.pipe{height:auto}.pipe .pin{position:relative;height:auto;padding:56px 0}.pipe .steps{grid-template-columns:1fr}.rail{display:none}.pipe .steps>div{opacity:1;transform:none}.bars2{height:220px}}
+
+.pv{display:none!important}
+.row{grid-template-rows:auto 0fr;transition:grid-template-rows .6s cubic-bezier(.7,0,.2,1)}
+.row .vis{grid-column:2/-1;overflow:hidden;min-height:0;display:flex;gap:22px;align-items:center;opacity:0;transition:opacity .4s}
+.row .vis svg{height:96px;width:auto;flex:none;margin-top:22px}
+.row .vis small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#4b4840;margin-top:22px}
+.row .open{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:22px 0 0 auto;border:1px solid currentColor;border-radius:99px;padding:8px 14px;color:var(--bg)}
+.row:hover{grid-template-rows:auto 1fr}.row:hover .vis{opacity:1;transition-delay:.15s}
+/* case cover + visual findings */
+.cover{position:relative;height:min(74vh,640px);margin-top:56px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#1B201A,#0E100E 70%)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%}
+.cover .cl{position:absolute;left:22px;bottom:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cover .cr2{position:absolute;right:22px;bottom:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.flow{width:100%;height:auto;display:block;margin:10px 0 40px}
+.flow .ln{fill:none;stroke:rgba(239,232,218,.25);stroke-width:2;stroke-dasharray:6 8}
+.flow .nd rect{fill:#141814;stroke:rgba(239,232,218,.35);stroke-width:1.5}
+.flow .nd.on rect{stroke:var(--acc)}
+.flow text{fill:var(--ink);font:500 15px 'Space Grotesk'}.flow text.s{fill:var(--mute);font-size:12px}
+.flow .pk{fill:var(--acc)}
+.nums .viz{min-height:92px;display:flex;align-items:flex-end;gap:6px;margin-bottom:22px}
+.viz .bar{width:34px;background:var(--ink);border-radius:4px 4px 0 0;height:0;transition:height 1.3s cubic-bezier(.2,.8,.2,1)}
+.viz .bar.a{background:var(--acc)}.viz .bar.m{background:rgba(239,232,218,.3)}
+.rv.in .viz .bar{height:var(--h)}
+.waf{display:grid;gap:3px;align-content:end}
+.waf i{width:7px;height:7px;border-radius:50%;background:rgba(239,232,218,.14);transition:background .4s}
+.rv.in .waf i.on{background:var(--ink)}.rv.in .waf.a i.on{background:var(--acc)}
+.pills{display:flex;gap:8px;align-items:flex-end}
+.pills i{width:16px;height:40px;border-radius:9px;border:1.5px solid var(--acc);background:linear-gradient(to bottom,transparent 50%,var(--acc) 50%);transform:translateY(30px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.rv.in .pills i{transform:none;opacity:1}
+
+/* case 02 */
+.cbt{position:absolute;left:22px;top:20px;display:flex;border:1px solid var(--line);border-radius:99px;padding:4px;background:rgba(14,16,14,.7);z-index:2}
+.cbt button{font:500 13px 'Space Grotesk';color:var(--mute);background:none;border:0;border-radius:99px;padding:8px 14px;cursor:none;transition:background .3s,color .3s}
+.cbt button.on{background:var(--ink);color:var(--bg)}
+.flow.draw .ln{stroke-dashoffset:300;transition:stroke-dashoffset 2s}
+.rv.in .flow.draw .ln{stroke-dashoffset:0}
+.flow .nd{opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in .flow .nd{opacity:1;transform:none}.rv.in .flow .nd rect{stroke:rgba(228,112,63,.75)}
+.flow .nd[data-n="1"],.flow .nd[data-n="4"]{transition-delay:.2s}.flow .nd[data-n="2"],.flow .nd[data-n="5"]{transition-delay:.4s}.flow .nd[data-n="6"]{transition-delay:.6s}
+.gauge{width:150px}.gauge .ga{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.rv.in .gauge .ga{stroke-dashoffset:calc(100 - var(--v))}
+.viz .hb{width:160px;height:14px;background:rgba(239,232,218,.1);border-radius:7px;position:relative;margin-top:10px}
+.viz:has(.hb){flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.viz .hb i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--acc);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}.viz .hb i.m{background:rgba(239,232,218,.45)}
+.rv.in .viz .hb i{width:var(--w)}.viz .hb em{position:absolute;left:170px;top:-2px;font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.fun{width:200px}.fun circle{opacity:0;transition:opacity .5s var(--d)}.rv.in .fun circle{opacity:1}.fun .one{opacity:0;transition:opacity .6s 1.1s}.rv.in .fun .one{opacity:1}
+.en{width:220px;position:relative;height:60px}.en .tr{position:absolute;left:0;right:0;top:24px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(239,232,218,.12),rgba(228,112,63,.55))}
+.en i{position:absolute;top:14px;left:0;width:3px;height:26px;background:var(--ink);transition:left 1.6s cubic-bezier(.2,.8,.2,1)}.rv.in .en i{left:var(--x)}
+.en span{position:absolute;top:44px;font-size:11px;color:var(--mute)}.en span:last-child{right:0}
+.warn{width:58px;transform:scale(.6);opacity:0;transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .4s}.rv.in .warn{transform:none;opacity:1}
+.bars3{display:flex;gap:9%;align-items:flex-end;height:300px;margin-top:34px;padding:0 8%;border-bottom:1px solid rgba(239,232,218,.35)}
+.bars3 .g{flex:1;height:100%;display:flex;align-items:flex-end;position:relative}
+.bars3 .b{width:100%;height:0;background:var(--ink);border-radius:6px 6px 0 0;transition:height 1.3s cubic-bezier(.2,.8,.2,1),filter .3s;cursor:none}
+.bars3 .b.m{background:repeating-linear-gradient(135deg,rgba(239,232,218,.28) 0 6px,rgba(239,232,218,.12) 6px 12px)}.bars3 .b.m2{background:rgba(239,232,218,.3)}
+.bars3 .g:nth-child(2) .b{background:var(--acc)}
+.bars3 .b:hover{filter:brightness(1.25)}
+.bars3 .g span{position:absolute;left:0;right:0;top:100%;text-align:center;padding-top:12px;font-weight:500;line-height:1.2}.bars3 .g span small{color:var(--mute);font-weight:400;font-size:12px}
+
+.cs .blk.full{grid-template-columns:1fr;gap:34px}
+.nums .viz{height:110px;min-height:0;margin-bottom:18px;display:flex;align-items:flex-end}
+.nums .rv{transform:translateY(70px)}.nums .rv.in{transform:none}
+.hbs{width:100%;max-width:240px}
+.hbs .hb{width:100%;height:12px;margin:0;background:rgba(239,232,218,.1);border-radius:6px;position:relative;overflow:hidden}
+.hbs .hb i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:var(--acc);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.hbs .hb i.m{background:rgba(239,232,218,.45)}.rv.in .hbs .hb i{width:var(--w)}
+.hbs em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin:7px 0 14px}
+
+/* case 03 */
+#cover3{cursor:none}
+.auth{width:160px}
+.cal{display:flex;gap:10px}.cal div{width:58px;border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px 0;opacity:0;transform:rotateX(70deg);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.cal div:nth-child(2){transition-delay:.15s}.rv.in .cal div{opacity:1;transform:none}
+.cal b{display:block;font:500 26px/1 'Bricolage Grotesque'}.cal span{font-size:10px;letter-spacing:.2em;color:var(--acc)}
+.auth circle,.auth text{opacity:0;transition:opacity .6s}.rv.in .auth circle,.rv.in .auth text{opacity:1}
+
+/* shared "How I did it" process: same size and motion on every project page */
+.proc{position:relative;padding-top:40px}
+.proc .trk{position:absolute;top:-6px;left:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);background:#0E100E;padding-right:14px;z-index:1}
+.proc .trk~.rail{top:22px}.proc:has(.trk){padding-top:62px}
+.proc .rail{position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+.proc .rail .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc);transition:width 2.6s cubic-bezier(.6,0,.2,1)}
+.proc.in .rail .fill{width:100%}
+.proc .rail .dot{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#FFD2BE;box-shadow:0 0 16px var(--acc);opacity:0}
+.proc.in .rail .dot{animation:trav 3.4s 2.6s linear infinite}
+@keyframes trav{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.proc .sts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.proc .st{border:1px solid var(--line);border-radius:18px;padding:24px 22px 26px;background:#121512;min-height:250px;position:relative;opacity:.18;transform:translateY(28px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),border-color .6s,background .4s}
+.proc .st:before{content:'';position:absolute;left:22px;top:-46px;width:12px;height:12px;border-radius:50%;background:#0E100E;border:2px solid var(--line);transition:background .5s,border-color .5s}
+.proc:has(.trk) .st:before{top:-46px}
+.proc .st.empty{visibility:hidden}
+.proc.in .st{opacity:1;transform:none;border-color:rgba(228,112,63,.4)}
+.proc.in .st:before{background:var(--acc);border-color:var(--acc)}
+.proc .st:nth-child(2),.proc .st:nth-child(2):before,.proc .st:nth-child(2) svg{transition-delay:.65s}
+.proc .st:nth-child(3),.proc .st:nth-child(3):before,.proc .st:nth-child(3) svg{transition-delay:1.3s}
+.proc .st:nth-child(4),.proc .st:nth-child(4):before,.proc .st:nth-child(4) svg{transition-delay:1.95s}
+.proc .st:hover{background:#171B17;transform:translateY(-6px);transition-delay:0s}
+.proc .k{font-size:12px;color:var(--acc);letter-spacing:.14em}
+.proc svg{display:block;width:48px;height:48px;margin:20px 0 22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1),stroke .6s}
+.proc.in svg{stroke-dashoffset:0;stroke:var(--acc)}
+.proc h5{font:500 28px/1 'Bricolage Grotesque';letter-spacing:-.035em;margin-bottom:12px}
+.proc p{font-size:14.5px;color:#cfc8ba;line-height:1.5}
+.proc+.proc{margin-top:56px}
+@media(max-width:820px){.proc .sts{grid-template-columns:1fr}.proc .st{min-height:0}.proc .st.empty{display:none}.proc .rail,.proc .st:before{display:none}.proc{padding-top:0}.proc:has(.trk){padding-top:34px}}
+
+/* case 04: a 3D book that opens */
+.bookc{display:grid;place-items:center}
+.stage4{perspective:1600px;width:100%;height:100%;display:grid;place-items:center}
+.book{position:relative;width:min(280px,30vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1),translate 1.2s cubic-bezier(.7,0,.2,1)}
+.book.open{translate:50% 0}
+.book .pg,.book .lid{position:absolute;inset:0;border-radius:4px 10px 10px 4px}
+.book .pg{background:#EFE8DA;color:#1A1C19;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 8px 0 14px -8px rgba(0,0,0,.25)}
+.book .pin{padding:28px 24px;height:100%;display:flex;flex-direction:column;opacity:0;transition:opacity .5s .5s}
+.book.open .pin{opacity:1}
+.book .pin small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#B9532B}
+.book .pin h6{font:500 20px/1.1 'Bricolage Grotesque';letter-spacing:-.02em;margin:12px 0 16px}
+.book .pin p{font-size:11.5px;line-height:1.6;color:#4a4740}.book .pin p b{color:#B9532B;font-weight:600;background:rgba(228,112,63,.14);padding:1px 4px;border-radius:3px}
+.book .pin em{margin-top:auto;font-size:10px;color:#77736a;font-style:italic}
+.book .lid{transform-origin:left center;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+.book.open .lid{transform:rotateY(-165deg)}
+.book .fc,.book .bc{position:absolute;inset:0;border-radius:4px 10px 10px 4px;backface-visibility:hidden}
+.book .toc{list-style:none;counter-reset:c 2;padding:0;margin:0;font-size:11px;line-height:1.35;color:#77736a}
+.book .toc li{counter-increment:c;display:grid;grid-template-columns:22px 1fr;padding:6px 0;border-top:1px solid rgba(26,28,25,.12);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .6s}
+.book .toc li:before{content:counter(c);font-weight:600}
+.book.open .toc li{opacity:1;transform:none}.book.open .toc li:nth-child(1){transition-delay:.7s}.book.open .toc li:nth-child(2){transition-delay:.8s}.book.open .toc li:nth-child(3){transition-delay:.9s}.book.open .toc li:nth-child(4){transition-delay:1s}.book.open .toc li:nth-child(5){transition-delay:1.1s}
+.book .toc li.me{color:#1A1C19;font-weight:600;background:rgba(228,112,63,.14);margin:0 -8px;padding:8px;border-radius:6px;border-top-color:transparent}
+.book .toc li.me:before{color:#B9532B}.book .toc li.me em{grid-column:2;font-weight:400;font-style:italic;color:#B9532B;margin-top:3px;font-size:10.5px}
+.book .pin h6{margin-bottom:14px}
+.book .fc{background:linear-gradient(135deg,#1F3A3A,#142424);border:1px solid rgba(239,232,218,.2);padding:26px 24px;display:flex;flex-direction:column;color:#EFE8DA;box-shadow:inset 10px 0 12px -10px rgba(0,0,0,.6)}
+.book .fc small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.book .fc h6{font:800 34px/.92 'Bricolage Grotesque';letter-spacing:-.04em;margin:18px 0 12px}
+.book .fc p{font:400 15px/1.2 'Instrument Serif';font-style:italic;color:#c9c2b4}
+.book .fc .wv{margin-top:auto;width:100%;fill:none;stroke:var(--acc);stroke-width:1.6;opacity:.8}
+.book .bc{transform:rotateY(180deg);background:#16201F;border:1px solid rgba(239,232,218,.15);padding:28px 24px;display:flex;flex-direction:column;color:#EFE8DA}
+.book .bc small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.book .bc ul{list-style:none;margin:14px 0 0;padding:0;font:500 19px/1.5 'Bricolage Grotesque';letter-spacing:-.02em}
+.book .bc li{opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .6s}
+.book.open .bc li{opacity:1;transform:none}.book.open .bc li:nth-child(1){transition-delay:.9s}.book.open .bc li:nth-child(2){transition-delay:1.05s}.book.open .bc li:nth-child(3){transition-delay:1.2s}
+.book .bc svg{margin-top:auto;width:62%;align-self:center;fill:none;stroke:rgba(239,232,218,.55);stroke-width:1.4}
+.book .bc svg .a{stroke:var(--acc);stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.6s 1.2s}.book.open .bc svg .a{stroke-dashoffset:0}
+.book .bc em{font-size:10px;color:#8E897D;font-style:italic;margin-top:12px;text-align:center}
+.sev{width:200px}.sev circle{opacity:0;transition:opacity .5s var(--d)}.rv.in .sev circle{opacity:1}
+.chn{display:flex;gap:4px;align-items:flex-end}.chn span{font-size:11px;color:var(--mute);margin-right:4px}
+.chn b{width:12px;height:30px;border:1px solid rgba(239,232,218,.35);border-radius:3px;display:grid;place-items:center;font:500 11px 'Space Grotesk';color:var(--mute);transform:translateY(14px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.chn b.me{width:20px;height:44px;background:var(--acc);border-color:var(--acc);color:#140c08}
+.rv.in .chn b{transform:none;opacity:1}.chn b:nth-child(3){transition-delay:.08s}.chn b:nth-child(4){transition-delay:.16s}.chn b:nth-child(5){transition-delay:.24s}.chn b:nth-child(6){transition-delay:.32s}.chn b:nth-child(7){transition-delay:.4s}
+.yr4{border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:500 13px 'Space Grotesk';letter-spacing:.2em;color:var(--acc);clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.2,.8,.2,1)}.rv.in .yr4{clip-path:inset(0 0 0 0)}
+.nums .viz:has(.hbs){align-items:flex-start;justify-content:flex-end;flex-direction:column}
+.viz .vlg{font-style:normal;font-size:12px;line-height:1.7;color:var(--mute);margin-left:14px;align-self:flex-end}.viz .vlg span{color:rgba(239,232,218,.3)}.viz .vlg span.w{color:var(--ink)}
+.nums+.chart,.nums~.chart{margin-top:56px}
+nav{transition:background .4s,backdrop-filter .4s}nav.sc{background:rgba(14,16,14,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(239,232,218,.06)}
+.ap{display:inline-block;margin-right:.08em;font:inherit;color:inherit;letter-spacing:0}
+.xs{gap:clamp(34px,3.4vw,56px)}
+
+/* ---------- WINS ---------- */
+.wins{padding:12vh 3.2vw 10vh;position:relative}
+.wins .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:2vh}
+.wins h2{font:800 clamp(56px,9vw,150px)/.86 'Bricolage Grotesque';letter-spacing:-.06em}
+.wins h2 i{font:400 1.06em 'Instrument Serif';font-style:italic;letter-spacing:-.02em;color:var(--acc)}
+.wins .hd p{max-width:320px;color:var(--mute);font-size:14px;text-align:right}
+.wn{display:grid;grid-template-columns:64px minmax(260px,1fr) minmax(300px,1.15fr) 110px;gap:3vw;align-items:center;padding:clamp(30px,4.6vh,48px) 0;border-bottom:1px solid var(--line);position:relative;opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.wn.in{opacity:1;transform:none}
+.wn:before{content:'';position:absolute;inset:0 -3.2vw;background:linear-gradient(90deg,rgba(228,112,63,.07),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.wn:hover:before{opacity:1}
+.wn .ix{font-size:13px;letter-spacing:.14em;color:var(--mute)}
+.wn .big{font:700 clamp(40px,4.4vw,68px)/1 'Bricolage Grotesque';letter-spacing:-.045em;white-space:nowrap}
+.wn .big small{font:400 .42em 'Space Grotesk';letter-spacing:0;color:var(--mute);margin-left:.35em}
+.wn .big i{font:400 1.04em 'Instrument Serif';font-style:italic;color:var(--acc);letter-spacing:-.01em}
+.wn .vz{margin-top:18px;height:44px;display:flex;align-items:center}
+.wn h3{font:500 clamp(20px,1.7vw,26px)/1.2 'Bricolage Grotesque';letter-spacing:-.02em}
+.wn h3 i{font:400 1.08em 'Instrument Serif';font-style:italic;color:var(--acc)}
+.wn p{color:#bdb6a8;font-size:15px;line-height:1.55;margin-top:10px;max-width:520px}
+.wn .yr{white-space:nowrap;font-size:13px;letter-spacing:.14em;color:var(--acc);text-align:right}
+/* GATE: 100 ticks, each 1% of candidates */
+.tk100{display:flex;gap:2px;align-items:flex-end;height:44px;position:relative;width:100%;max-width:340px}
+.tk100 i{flex:1;height:22px;background:rgba(239,232,218,.16);border-radius:1px;transform:scaleY(.2);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .5s}
+.wn.in .tk100 i{transform:none}
+.wn.in .tk100 i.t{background:var(--acc);height:34px}
+.tk100 em{position:absolute;left:0;top:-8px;font:500 11px 'Space Grotesk';letter-spacing:.12em;color:var(--acc);font-style:normal;text-transform:uppercase;white-space:nowrap}
+/* scholarship: 12 months */
+.mo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;width:100%;max-width:340px}
+.mo i{height:30px;border:1px solid rgba(239,232,218,.25);border-radius:4px;position:relative;overflow:hidden}
+.mo i:after{content:'';position:absolute;inset:0;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.wn.in .mo i:after{transform:none}
+.mo span{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;margin-top:6px}
+/* LPUNEST: score bar + tuition bar */
+.sb{width:100%;max-width:400px;display:grid;gap:9px}
+.sb div{display:grid;grid-template-columns:1fr 150px;white-space:nowrap;align-items:center;gap:12px;font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.sb b{display:block;height:10px;border-radius:9px;background:rgba(239,232,218,.12);position:relative;overflow:hidden}
+.sb b:after{content:'';position:absolute;inset:0;width:var(--w);background:var(--c,var(--ink));border-radius:9px;transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .2s}
+.wn.in .sb b:after{transform:none}
+.rd{display:flex;align-items:center;gap:10px;width:100%;max-width:400px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.rd span{border:1px solid rgba(239,232,218,.25);border-radius:99px;padding:7px 12px;transition:all .5s}
+.wn.in .rd span.on{border-color:var(--acc);color:var(--ink);background:rgba(228,112,63,.16)}
+.wn.in .rd span.on:nth-of-type(2){transition-delay:.7s}
+.rd i{flex:1;height:1px;background:rgba(239,232,218,.2);position:relative;min-width:18px}
+.rd i:after{content:'';position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s .3s}
+.wn.in .rd i:not(.off):after{transform:none}
+.rd i.off{background:repeating-linear-gradient(90deg,rgba(239,232,218,.3) 0 3px,transparent 3px 7px)}
+/* shot put: arc */
+.arc{width:100%;max-width:340px;height:60px;overflow:visible}
+.arc .tr{fill:none;stroke:rgba(239,232,218,.4);stroke-width:1.5;stroke-dasharray:3 6}
+.arc .gr{stroke:rgba(239,232,218,.25);stroke-width:1}
+.arc .ball{fill:var(--acc);offset-path:path('M8 52 Q150 -22 300 52');offset-distance:0%;offset-rotate:0deg}
+.wn.in .arc .ball{animation:throw 1.6s cubic-bezier(.3,.1,.5,1) .3s forwards}
+.arc .md{opacity:0;transition:opacity .4s 1.8s}.wn.in .arc .md{opacity:1}
+@keyframes throw{to{offset-distance:100%}}
+.wn:hover .arc .ball{animation:throw 1.4s cubic-bezier(.3,.1,.5,1) forwards}
+@media(max-width:900px){.wn{grid-template-columns:1fr;gap:14px}.wn .yr{text-align:left}.wins .hd{display:block}.wins .hd p{text-align:left;margin-top:16px}}
+
+/* ---------- SKILLS ---------- */
+.skl{padding:12vh 3.2vw 12vh}
+.skl .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:6vh}
+.skl h2{font:800 clamp(56px,9vw,150px)/.86 'Bricolage Grotesque';letter-spacing:-.06em}
+.skl h2 i{font:400 1.06em 'Instrument Serif';font-style:italic;letter-spacing:-.02em;color:var(--acc)}
+.skl .hd p{max-width:330px;color:var(--mute);font-size:14px;text-align:right}
+.skg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:4vw;align-items:start}
+.sgr{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.sgr:first-child{border-top:0;padding-top:0}
+.sgr h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:500;padding-top:10px}
+.sgr h4 b{display:block;font:400 22px/1.1 'Instrument Serif';font-style:italic;color:var(--ink);letter-spacing:0;text-transform:none;margin-top:6px}
+.chs{display:flex;flex-wrap:wrap;gap:10px}
+.chs button{min-width:64px;font:500 14px 'Space Grotesk';color:var(--ink);background:transparent;border:1px solid rgba(239,232,218,.22);border-radius:99px;padding:10px 16px;cursor:none;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,color .25s}
+.skl.in .chs button{opacity:1;transform:none}
+.chs button:hover{border-color:var(--acc)}
+.chs button.on{background:var(--acc);border-color:var(--acc);color:#140c08}
+.prf{position:sticky;top:14vh;border:1px solid var(--line);border-radius:22px;background:#121512;padding:30px 30px 26px;display:flex;flex-direction:column}
+.prf small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.prf h3{font:700 clamp(30px,2.8vw,44px)/1.02 'Bricolage Grotesque';letter-spacing:-.04em;margin:12px 0 6px;min-height:1em}
+.prf .ct{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.prf ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.prf li{border-top:1px solid var(--line);padding-top:12px;color:#cfc8ba;font-size:15px;line-height:1.45;animation:pin .5s cubic-bezier(.2,.8,.2,1) both}
+.prf li b{display:block;font:500 16px 'Bricolage Grotesque';color:var(--ink);margin-bottom:2px}
+.prf li a{color:var(--acc);font-size:13px;letter-spacing:.06em;display:inline-block;margin-top:6px;cursor:none}
+.prf li a:hover{text-decoration:underline}
+.prf .ft{margin-top:auto;padding-top:22px;font-size:12px;color:var(--mute)}.prf .ft[hidden]{display:none}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.certs{margin-top:8vh;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:200px repeat(3,1fr);gap:24px;align-items:start}
+.certs h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.certs div b{display:block;font:500 17px/1.25 'Bricolage Grotesque';letter-spacing:-.01em}
+.certs div span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:900px){.skg{grid-template-columns:1fr}.sgr{grid-template-columns:1fr}.prf{position:relative;top:0}.certs{grid-template-columns:1fr}.skl .hd{display:block}.skl .hd p{text-align:left;margin-top:16px}}
+
+/* ---------- CONTACT ---------- */
+.ctc{padding:16vh 3.2vw 6vh;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.ctc .ey{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
+.ctc .ey:before{content:'';width:42px;height:1px;background:var(--mute)}
+.ctc h2{font:800 clamp(54px,8.4vw,140px)/.9 'Bricolage Grotesque';letter-spacing:-.06em;margin-top:28px}
+.ctc h2 i{font:400 1.06em 'Instrument Serif';font-style:italic;letter-spacing:-.02em;color:var(--acc)}
+.ctc h2 .w{display:inline-block;opacity:0;transform:translateY(60%);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.ctc.in h2 .w{opacity:1;transform:none}
+.ctc .lead2{max-width:560px;color:#cfc8ba;font-size:17px;line-height:1.55;margin-top:30px}
+.mail{display:inline-flex;align-items:center;gap:18px;margin-top:6vh;flex-wrap:wrap}
+.mail a.em{font:500 clamp(24px,3vw,46px)/1.1 'Bricolage Grotesque';letter-spacing:-.03em;position:relative;overflow:hidden;display:inline-block;height:1.15em;cursor:none}
+.mail a.em span{display:block;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mail a.em span+span{position:absolute;top:100%;left:0;color:var(--acc)}
+.mail a.em:hover span{transform:translateY(-100%)}
+.mail a.em:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mail a.em:hover:after{transform:none}
+.mail button{font:500 13px 'Space Grotesk';letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid rgba(239,232,218,.3);border-radius:99px;padding:11px 18px;cursor:none;transition:background .25s,color .25s,border-color .25s}
+.mail button:hover{border-color:var(--acc)}
+.mail .cvb{font:500 13px 'Space Grotesk';letter-spacing:.1em;text-transform:uppercase;color:#140c08;background:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:11px 18px;cursor:none;transition:background .25s,color .25s}.mail .cvb:hover{background:transparent;color:var(--acc)}
+.mail button.ok{background:var(--acc);border-color:var(--acc);color:#140c08}
+.soc{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12vh;border-top:1px solid var(--line)}
+.soc a{display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);font:500 clamp(20px,1.9vw,28px) 'Bricolage Grotesque';letter-spacing:-.02em;position:relative;cursor:none}
+.soc a+a{padding-left:2.4vw;border-left:1px solid var(--line)}
+.soc a small{display:block;font:400 13px 'Space Grotesk';letter-spacing:.02em;color:var(--mute);margin-top:6px}
+.soc a i{font-style:normal;font-size:22px;color:var(--mute);transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s;padding-right:2.4vw}
+.soc a:hover i{transform:translate(6px,-6px);color:var(--acc)}
+.soc a:hover{color:var(--acc)}
+.ft2{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 3.2vw 34px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.ft2 a{cursor:none}.ft2 a:hover{color:var(--ink)}
+.big-name{font:800 clamp(80px,19.5vw,330px)/.78 'Bricolage Grotesque';letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(239,232,218,.16);white-space:nowrap;text-align:center;margin:10vh -3.2vw 0;user-select:none;pointer-events:none}
+@media(max-width:900px){.soc{grid-template-columns:1fr}.soc a+a{padding-left:0;border-left:0}.ft2{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<div class="grain"></div><div class="cur" id="cur"></div>
+<nav><div class="me"><i></i>Aryan Misra</div><div class="mid" id="clock">New Delhi</div>
+<div class="links"><a href="#work"><span>Projects</span><span>Projects</span></a><a href="#research"><span>Research</span><span>Research</span></a><a href="#experience"><span>Experience</span><span>Experience</span></a><a href="#contact"><span>Contact</span><span>Contact</span></a></div></nav>
+<div class="track" id="track"><div class="stage">
+<canvas id="cv"></canvas>
+<div class="intro" id="intro"><div class="tag">Portfolio · 2026</div>
+<h1><span class="line"><span style="animation-delay:.15s">I turn <b>biomedical data</b></span></span><span class="line"><span style="animation-delay:.27s"><em>into</em> decisions.</span></span></h1>
+<p class="line"><span style="animation-delay:.45s">Second-year M.Tech Bioinformatics student at Delhi Technological University (2025–2027). On the side, I turned my collecting hobby into a small resale business.</span></p></div>
+<div class="meta" id="meta"><b>Bioinformatics</b> × business<br>Python · SQL · Tableau<br>Healthcare analytics<br>New Delhi, India</div>
+<div class="scroll" id="sc">Scroll — watch the data</div>
+<div class="name" id="name"></div>
+<div class="find" id="find"><div class="tag">Featured · Project 001</div>
+<h2>India is a trial site, <i>not yet</i> an innovator.</h2>
+<p>Industry obesity-drug trials since 2018. I mapped 15,801 ClinicalTrials.gov studies and 930 Indian registry trials with Python and SQL.</p>
+<div class="stats"><div><b>207 <small class="of">of 257</small></b><span>China trials run only in China</span></div><div><b>2 <small class="of">of 46</small></b><span>India trials run only in India</span></div></div></div>
+<div class="marq" id="marq"><div>Bioinformatics<i>✦</i>Healthcare analytics<i>✦</i>Python · SQL · Tableau<i>✦</i>Obesity drug race<i>✦</i>Cancer ML thesis<i>✦</i>CRC Press chapter<i>✦</i>Bioinformatics<i>✦</i>Healthcare analytics<i>✦</i>Python · SQL · Tableau<i>✦</i>Obesity drug race<i>✦</i>Cancer ML thesis<i>✦</i>CRC Press chapter<i>✦</i></div></div>
+</div></div>
+<section class="work" id="work"><div class="hd reveal"><h2>Selected <i>projects</i></h2><p>Independent analysis on real, public data. Hover to preview, click to open.</p></div>
+<div id="rows"></div></section>
+
+<div class="case" id="case01"><a class="x" href="#" data-close>Close ✕</a><div class="cs">
+<div class="tag cr">(01) Project · Independent analysis</div>
+<h1><span class="ln"><span>India in the</span></span><span class="ln"><span><i>obesity drug</i> race</span></span></h1>
+<div class="q cr">Trial site, or innovator?</div>
+<div class="mg cr"><div><span>Role</span><b>Solo: data, analysis, dashboard</b></div><div><span>When</span><b>November 2026</b></div><div><span>Tools</span><b>Python, SQLite, SQL, Tableau</b></div><div><span>Data</span><b>ClinicalTrials.gov API v2 · India's CTRI registry (via WHO ICTRP) · snapshot 18 Nov 2026</b></div></div>
+<div class="btns cr"><a class="btn a mag" href="https://github.com/misraaryan/obesity-trials-landscape" target="_blank" rel="noopener"><span>Code on GitHub ↗</span></a><a class="btn mag" href="https://public.tableau.com/app/profile/aryan.misra" target="_blank" rel="noopener"><span>Tableau dashboard ↗</span></a></div>
+<div class="cover cr" id="cover"><canvas id="cvc"></canvas><span class="cl">Each dot = 10 trial records · move your cursor through them</span><span class="cr2">15,801 studies</span></div>
+<div class="tick"><div>15,801 studies<i>✦</i>930 Indian trials<i>✦</i>5-table SQLite<i>✦</i>15 SQL queries<i>✦</i>5-chart dashboard<i>✦</i>15,801 studies<i>✦</i>930 Indian trials<i>✦</i>5-table SQLite<i>✦</i>15 SQL queries<i>✦</i>5-chart dashboard<i>✦</i></div></div>
+<div class="blk rv"><h4>The question</h4><p class="lead">GLP-1 drugs set off a global obesity drug race. I wanted to know where India stands: is it <i>building</i> these drugs, or mostly <i>testing</i> other countries' drugs?</p></div>
+<div class="blk full"><h4 class="rv">How I did it</h4><div class="proc rv"><div class="rail"><i class="fill"></i><b class="dot"></b></div><div class="sts"><div class="st"><span class="k">01</span><svg viewBox="0 0 60 60"><path d="M30 8v30M18 28l12 12 12-12M12 50h36"/></svg><h5>Pull</h5><p>15,801 obesity and overweight studies from ClinicalTrials.gov, plus 930 trials from India's CTRI registry.</p></div><div class="st"><span class="k">02</span><svg viewBox="0 0 60 60"><ellipse cx="30" cy="14" rx="18" ry="6"/><path d="M12 14v30c0 3 8 6 18 6s18-3 18-6V14M12 29c0 3 8 6 18 6s18-3 18-6"/></svg><h5>Store</h5><p>A reproducible Python pipeline into a 5-table SQLite database.</p></div><div class="st"><span class="k">03</span><svg viewBox="0 0 60 60"><path d="M10 30L30 10h20v20L30 50z"/><circle cx="41" cy="19" r="3"/></svg><h5>Tag</h5><p>Drug classes by drug name, brand, company code and naming stem (-glutide, -glipron).</p></div><div class="st"><span class="k">04</span><svg viewBox="0 0 60 60"><rect x="8" y="10" width="44" height="40" rx="4"/><path d="M16 24l7 6-7 6M28 38h14"/></svg><h5>Ask</h5><p>15 SQL queries, one per business question, and a 5-chart Tableau dashboard.</p></div></div></div></div>
+<div class="blk full"><h4 class="rv">What I found</h4><div>
+<div class="nums">
+<div class="rv"><div class="viz"><div class="bar m" style="--h:28%"></div><div class="bar" style="--h:72%"></div></div><b><span class="cnt" data-v="10">0</span>% <i>→</i> <span class="cnt" data-v="26">0</span>%</b><p>Industry share of new obesity trials, 2010–21 vs 2025.</p></div>
+<div class="rv"><div class="viz"><div class="bar m" style="--h:2%"></div><div class="bar a" style="--h:100%"></div></div><b><span class="cnt" data-v="0">0</span> <i>→</i> <span class="cnt" data-v="135">0</span></b><p>GIP/GLP-1 drug trials: none before 2018, 135 since 2022.</p></div>
+<div class="rv"><div class="viz"><div class="bar" style="--h:100%"></div><div class="bar m" style="--h:85%"></div></div><b><span class="cnt" data-v="142">0</span> · <span class="cnt" data-v="121">0</span></b><p>Trials since 2018 by Novo Nordisk and Eli Lilly, 56 Phase 3 each.</p></div>
+<div class="rv"><div class="viz"><div class="waf" style="grid-template-columns:repeat(26,7px)"><i class="on" style="transition-delay:0ms"></i><i class="on" style="transition-delay:4ms"></i><i class="on" style="transition-delay:8ms"></i><i class="on" style="transition-delay:12ms"></i><i class="on" style="transition-delay:16ms"></i><i class="on" style="transition-delay:20ms"></i><i class="on" style="transition-delay:24ms"></i><i class="on" style="transition-delay:28ms"></i><i class="on" style="transition-delay:32ms"></i><i class="on" style="transition-delay:36ms"></i><i class="on" style="transition-delay:40ms"></i><i class="on" style="transition-delay:44ms"></i><i class="on" style="transition-delay:48ms"></i><i class="on" style="transition-delay:52ms"></i><i class="on" style="transition-delay:56ms"></i><i class="on" style="transition-delay:60ms"></i><i class="on" style="transition-delay:64ms"></i><i class="on" style="transition-delay:68ms"></i><i class="on" style="transition-delay:72ms"></i><i class="on" style="transition-delay:76ms"></i><i class="on" style="transition-delay:80ms"></i><i class="on" style="transition-delay:84ms"></i><i class="on" style="transition-delay:88ms"></i><i class="on" style="transition-delay:92ms"></i><i class="on" style="transition-delay:96ms"></i><i class="on" style="transition-delay:100ms"></i><i class="on" style="transition-delay:104ms"></i><i class="on" style="transition-delay:108ms"></i><i class="on" style="transition-delay:112ms"></i><i class="on" style="transition-delay:116ms"></i><i class="on" style="transition-delay:120ms"></i><i class="on" style="transition-delay:124ms"></i><i class="on" style="transition-delay:128ms"></i><i class="on" style="transition-delay:132ms"></i><i class="on" style="transition-delay:136ms"></i><i class="on" style="transition-delay:140ms"></i><i class="on" style="transition-delay:144ms"></i><i class="on" style="transition-delay:148ms"></i><i class="on" style="transition-delay:152ms"></i><i class="on" style="transition-delay:156ms"></i><i class="on" style="transition-delay:160ms"></i><i class="on" style="transition-delay:164ms"></i><i class="on" style="transition-delay:168ms"></i><i class="on" style="transition-delay:172ms"></i><i class="on" style="transition-delay:176ms"></i><i class="on" style="transition-delay:180ms"></i><i class="on" style="transition-delay:184ms"></i><i class="on" style="transition-delay:188ms"></i><i class="on" style="transition-delay:192ms"></i><i class="on" style="transition-delay:196ms"></i><i class="on" style="transition-delay:200ms"></i><i class="on" style="transition-delay:204ms"></i><i class="on" style="transition-delay:208ms"></i><i class="on" style="transition-delay:212ms"></i><i class="on" style="transition-delay:216ms"></i><i class="on" style="transition-delay:220ms"></i><i class="on" style="transition-delay:224ms"></i><i class="on" style="transition-delay:228ms"></i><i class="on" style="transition-delay:232ms"></i><i class="on" style="transition-delay:236ms"></i><i class="on" style="transition-delay:240ms"></i><i class="on" style="transition-delay:244ms"></i><i class="on" style="transition-delay:248ms"></i><i class="on" style="transition-delay:252ms"></i><i class="on" style="transition-delay:256ms"></i><i class="on" style="transition-delay:260ms"></i><i class="on" style="transition-delay:264ms"></i><i class="on" style="transition-delay:268ms"></i><i class="on" style="transition-delay:272ms"></i><i class="on" style="transition-delay:276ms"></i><i class="on" style="transition-delay:280ms"></i><i class="on" style="transition-delay:284ms"></i><i class="on" style="transition-delay:288ms"></i><i class="on" style="transition-delay:292ms"></i><i class="on" style="transition-delay:296ms"></i><i class="on" style="transition-delay:300ms"></i><i class="on" style="transition-delay:304ms"></i><i class="on" style="transition-delay:308ms"></i><i class="on" style="transition-delay:312ms"></i><i class="on" style="transition-delay:316ms"></i><i class="on" style="transition-delay:320ms"></i><i class="on" style="transition-delay:324ms"></i><i class="on" style="transition-delay:328ms"></i><i class="on" style="transition-delay:332ms"></i><i class="on" style="transition-delay:336ms"></i><i class="on" style="transition-delay:340ms"></i><i class="on" style="transition-delay:344ms"></i><i class="on" style="transition-delay:348ms"></i><i class="on" style="transition-delay:352ms"></i><i class="on" style="transition-delay:356ms"></i><i class="on" style="transition-delay:360ms"></i><i class="on" style="transition-delay:364ms"></i><i class="on" style="transition-delay:368ms"></i><i class="on" style="transition-delay:372ms"></i><i class="on" style="transition-delay:376ms"></i><i class="on" style="transition-delay:380ms"></i><i class="on" style="transition-delay:384ms"></i><i class="on" style="transition-delay:388ms"></i><i class="on" style="transition-delay:392ms"></i><i class="on" style="transition-delay:396ms"></i><i class="on" style="transition-delay:400ms"></i><i class="on" style="transition-delay:404ms"></i><i class="on" style="transition-delay:408ms"></i><i class="on" style="transition-delay:412ms"></i><i class="on" style="transition-delay:416ms"></i><i class="on" style="transition-delay:420ms"></i><i class="on" style="transition-delay:424ms"></i><i class="on" style="transition-delay:428ms"></i><i class="on" style="transition-delay:432ms"></i><i class="on" style="transition-delay:436ms"></i><i class="on" style="transition-delay:440ms"></i><i class="on" style="transition-delay:444ms"></i><i class="on" style="transition-delay:448ms"></i><i class="on" style="transition-delay:452ms"></i><i class="on" style="transition-delay:456ms"></i><i class="on" style="transition-delay:460ms"></i><i class="on" style="transition-delay:464ms"></i><i class="on" style="transition-delay:468ms"></i><i class="on" style="transition-delay:472ms"></i><i class="on" style="transition-delay:476ms"></i><i class="on" style="transition-delay:480ms"></i><i class="on" style="transition-delay:484ms"></i><i class="on" style="transition-delay:488ms"></i><i class="on" style="transition-delay:492ms"></i><i class="on" style="transition-delay:496ms"></i><i class="on" style="transition-delay:500ms"></i><i class="on" style="transition-delay:504ms"></i><i class="on" style="transition-delay:508ms"></i><i class="on" style="transition-delay:512ms"></i><i class="on" style="transition-delay:516ms"></i><i class="on" style="transition-delay:520ms"></i><i class="on" style="transition-delay:524ms"></i><i class="on" style="transition-delay:528ms"></i><i class="on" style="transition-delay:532ms"></i><i class="on" style="transition-delay:536ms"></i><i class="on" style="transition-delay:540ms"></i><i class="on" style="transition-delay:544ms"></i><i class="on" style="transition-delay:548ms"></i><i class="on" style="transition-delay:552ms"></i><i class="on" style="transition-delay:556ms"></i><i class="on" style="transition-delay:560ms"></i><i class="on" style="transition-delay:564ms"></i><i class="on" style="transition-delay:568ms"></i><i class="on" style="transition-delay:572ms"></i><i class="on" style="transition-delay:576ms"></i><i class="on" style="transition-delay:580ms"></i><i class="on" style="transition-delay:584ms"></i><i class="on" style="transition-delay:588ms"></i><i class="on" style="transition-delay:592ms"></i><i class="on" style="transition-delay:596ms"></i><i class="on" style="transition-delay:600ms"></i><i class="on" style="transition-delay:604ms"></i><i class="on" style="transition-delay:608ms"></i><i class="on" style="transition-delay:612ms"></i><i class="on" style="transition-delay:616ms"></i><i class="on" style="transition-delay:620ms"></i><i class="on" style="transition-delay:624ms"></i><i class="on" style="transition-delay:628ms"></i><i class="on" style="transition-delay:632ms"></i><i class="on" style="transition-delay:636ms"></i><i class="on" style="transition-delay:640ms"></i><i class="on" style="transition-delay:644ms"></i><i class="on" style="transition-delay:648ms"></i><i class="on" style="transition-delay:652ms"></i><i class="on" style="transition-delay:656ms"></i><i class="on" style="transition-delay:660ms"></i><i class="on" style="transition-delay:664ms"></i><i class="on" style="transition-delay:668ms"></i><i class="on" style="transition-delay:672ms"></i><i class="on" style="transition-delay:676ms"></i><i class="on" style="transition-delay:680ms"></i><i class="on" style="transition-delay:684ms"></i><i class="on" style="transition-delay:688ms"></i><i class="on" style="transition-delay:692ms"></i><i class="on" style="transition-delay:696ms"></i><i class="on" style="transition-delay:700ms"></i><i class="on" style="transition-delay:704ms"></i><i class="on" style="transition-delay:708ms"></i><i class="on" style="transition-delay:712ms"></i><i class="on" style="transition-delay:716ms"></i><i class="on" style="transition-delay:720ms"></i><i class="on" style="transition-delay:724ms"></i><i class="on" style="transition-delay:728ms"></i><i class="on" style="transition-delay:732ms"></i><i class="on" style="transition-delay:736ms"></i><i class="on" style="transition-delay:740ms"></i><i class="on" style="transition-delay:744ms"></i><i class="on" style="transition-delay:748ms"></i><i class="on" style="transition-delay:752ms"></i><i class="on" style="transition-delay:756ms"></i><i class="on" style="transition-delay:760ms"></i><i class="on" style="transition-delay:764ms"></i><i class="on" style="transition-delay:768ms"></i><i class="on" style="transition-delay:772ms"></i><i class="on" style="transition-delay:776ms"></i><i class="on" style="transition-delay:780ms"></i><i class="on" style="transition-delay:784ms"></i><i class="on" style="transition-delay:788ms"></i><i class="on" style="transition-delay:792ms"></i><i class="on" style="transition-delay:796ms"></i><i class="on" style="transition-delay:800ms"></i><i class="on" style="transition-delay:804ms"></i><i class="on" style="transition-delay:808ms"></i><i class="on" style="transition-delay:812ms"></i><i class="on" style="transition-delay:816ms"></i><i class="on" style="transition-delay:820ms"></i><i class="on" style="transition-delay:824ms"></i><i class="" style="transition-delay:828ms"></i><i class="" style="transition-delay:832ms"></i><i class="" style="transition-delay:836ms"></i><i class="" style="transition-delay:840ms"></i><i class="" style="transition-delay:844ms"></i><i class="" style="transition-delay:848ms"></i><i class="" style="transition-delay:852ms"></i><i class="" style="transition-delay:856ms"></i><i class="" style="transition-delay:860ms"></i><i class="" style="transition-delay:864ms"></i><i class="" style="transition-delay:868ms"></i><i class="" style="transition-delay:872ms"></i><i class="" style="transition-delay:876ms"></i><i class="" style="transition-delay:880ms"></i><i class="" style="transition-delay:884ms"></i><i class="" style="transition-delay:888ms"></i><i class="" style="transition-delay:892ms"></i><i class="" style="transition-delay:896ms"></i><i class="" style="transition-delay:900ms"></i><i class="" style="transition-delay:904ms"></i><i class="" style="transition-delay:908ms"></i><i class="" style="transition-delay:912ms"></i><i class="" style="transition-delay:916ms"></i><i class="" style="transition-delay:920ms"></i><i class="" style="transition-delay:924ms"></i><i class="" style="transition-delay:928ms"></i><i class="" style="transition-delay:932ms"></i><i class="" style="transition-delay:936ms"></i><i class="" style="transition-delay:940ms"></i><i class="" style="transition-delay:944ms"></i><i class="" style="transition-delay:948ms"></i><i class="" style="transition-delay:952ms"></i><i class="" style="transition-delay:956ms"></i><i class="" style="transition-delay:960ms"></i><i class="" style="transition-delay:964ms"></i><i class="" style="transition-delay:968ms"></i><i class="" style="transition-delay:972ms"></i><i class="" style="transition-delay:976ms"></i><i class="" style="transition-delay:980ms"></i><i class="" style="transition-delay:984ms"></i><i class="" style="transition-delay:988ms"></i><i class="" style="transition-delay:992ms"></i><i class="" style="transition-delay:996ms"></i><i class="" style="transition-delay:1000ms"></i><i class="" style="transition-delay:1004ms"></i><i class="" style="transition-delay:1008ms"></i><i class="" style="transition-delay:1012ms"></i><i class="" style="transition-delay:1016ms"></i><i class="" style="transition-delay:1020ms"></i><i class="" style="transition-delay:1024ms"></i></div></div><b><span class="cnt" data-v="207">0</span> <small class="of">of 257</small></b><p>China's industry obesity drug trials since 2018 that ran only in China.</p></div>
+<div class="rv"><div class="viz"><div class="waf a" style="grid-template-columns:repeat(12,7px)"><i class="on" style="transition-delay:400ms"></i><i class="on" style="transition-delay:550ms"></i><i class="" style="transition-delay:700ms"></i><i class="" style="transition-delay:850ms"></i><i class="" style="transition-delay:1000ms"></i><i class="" style="transition-delay:1150ms"></i><i class="" style="transition-delay:1300ms"></i><i class="" style="transition-delay:1450ms"></i><i class="" style="transition-delay:1600ms"></i><i class="" style="transition-delay:1750ms"></i><i class="" style="transition-delay:1900ms"></i><i class="" style="transition-delay:2050ms"></i><i class="" style="transition-delay:2200ms"></i><i class="" style="transition-delay:2350ms"></i><i class="" style="transition-delay:2500ms"></i><i class="" style="transition-delay:2650ms"></i><i class="" style="transition-delay:2800ms"></i><i class="" style="transition-delay:2950ms"></i><i class="" style="transition-delay:3100ms"></i><i class="" style="transition-delay:3250ms"></i><i class="" style="transition-delay:3400ms"></i><i class="" style="transition-delay:3550ms"></i><i class="" style="transition-delay:3700ms"></i><i class="" style="transition-delay:3850ms"></i><i class="" style="transition-delay:4000ms"></i><i class="" style="transition-delay:4150ms"></i><i class="" style="transition-delay:4300ms"></i><i class="" style="transition-delay:4450ms"></i><i class="" style="transition-delay:4600ms"></i><i class="" style="transition-delay:4750ms"></i><i class="" style="transition-delay:4900ms"></i><i class="" style="transition-delay:5050ms"></i><i class="" style="transition-delay:5200ms"></i><i class="" style="transition-delay:5350ms"></i><i class="" style="transition-delay:5500ms"></i><i class="" style="transition-delay:5650ms"></i><i class="" style="transition-delay:5800ms"></i><i class="" style="transition-delay:5950ms"></i><i class="" style="transition-delay:6100ms"></i><i class="" style="transition-delay:6250ms"></i><i class="" style="transition-delay:6400ms"></i><i class="" style="transition-delay:6550ms"></i><i class="" style="transition-delay:6700ms"></i><i class="" style="transition-delay:6850ms"></i><i class="" style="transition-delay:7000ms"></i><i class="" style="transition-delay:7150ms"></i></div></div><b><span class="cnt" data-v="2">0</span> <small class="of">of 46</small></b><p>India's that ran only in India. Most were Phase 3 trials of multinational drugs.</p></div>
+<div class="rv"><div class="viz"><div class="pills"><i style="transition-delay:0ms"></i><i style="transition-delay:90ms"></i><i style="transition-delay:180ms"></i><i style="transition-delay:270ms"></i><i style="transition-delay:360ms"></i><i style="transition-delay:450ms"></i><i style="transition-delay:540ms"></i></div></div><b><span class="cnt" data-v="7">0</span></b><p>Indian companies that registered Phase 3 semaglutide trials in 2025–26, around the March 2026 patent expiry.</p></div></div>
+<div class="chart rv" id="ch"><div class="chh"><div><h5>Industry obesity drug trials since 2018</h5><small>Hover a bar · switch the view</small></div>
+<div class="tg" id="tg"><button data-m="both" class="on">Both</button><button data-m="total">Total</button><button data-m="home">Home-country only</button></div></div>
+<div class="bars2" id="bars2">
+<div class="g"><div class="b t" data-v="257" data-l="China · 257 total"></div><div class="b h" data-v="207" data-l="China · 207 China-only"></div><span>China</span></div>
+<div class="g in"><div class="b t" data-v="46" data-l="India · 46 total"></div><div class="b h" data-v="2" data-l="India · 2 India-only"></div><span>India</span></div></div>
+<div class="tt" id="tt"></div></div></div></div>
+<div class="blk"><h4 class="rv">Why it matters</h4><p class="lead scrub" id="scrub">India is a trial site, not yet an innovator. But the 2026 patent expiry has started a home-grown generic semaglutide race, and that is where Indian companies are moving first.</p></div>
+<a class="nextp rv" href="#" data-next="2"><span>Next: research</span><b>Breast cancer biomarkers →</b></a>
+</div></div>
+<div class="case" id="case02"><a class="x" href="#" data-close>Close ✕</a><div class="cs">
+<div class="tag cr">Research · B.Tech thesis · 2025</div>
+<h1><span class="ln"><span>Early detection of</span></span><span class="ln"><span><i>colorectal cancer</i> with ML</span></span></h1>
+<div class="q cr">Can routine patient data flag cancer early, and can neem offer a treatment lead?</div>
+<div class="mg cr"><div><span>Role</span><b>Data, docking, simulations, visuals, writing, code</b></div><div><span>When</span><b>B.Tech thesis · LPU · 2025</b></div><div><span>Data</span><b>Clinical-molecular dataset · 304 held-out samples</b></div><div><span>Tools</span><b>Python, MATLAB, AutoDock 4.2, SwissADME, ProTox 3.0</b></div></div>
+<div class="cover cr" id="cover2"><canvas id="cv2"></canvas>
+<div class="cbt" id="cbt2"><button data-s="0" class="on">All samples</button><button data-s="1">By outcome</button></div>
+<span class="cl" id="cap2">304 held-out samples the model never saw in training</span><span class="cr2">1 dot = 1 patient sample</span></div>
+<div class="tick"><div>304 held-out samples<i>✦</i>AUC 0.83<i>✦</i>20 neem compounds<i>✦</i>KRAS · PDB 6VC8<i>✦</i>−6.87 kcal/mol<i>✦</i>304 held-out samples<i>✦</i>AUC 0.83<i>✦</i>20 neem compounds<i>✦</i>KRAS · PDB 6VC8<i>✦</i>−6.87 kcal/mol<i>✦</i></div></div>
+<div class="blk rv"><h4>The question</h4><p class="lead">Colorectal cancer is far easier to treat when it is caught <i>early</i>. My thesis had two tracks: train models to <i>flag</i> cancer from patient data, and screen compounds from neem as possible <i>treatment leads</i>.</p></div>
+<div class="blk full"><h4 class="rv">How I did it</h4><div class="proc rv"><div class="trk">Track A · detect</div><div class="rail" style="right:calc(25% + 5px)"><i class="fill"></i><b class="dot"></b></div><div class="sts"><div class="st"><span class="k">01</span><svg viewBox="0 0 60 60"><rect x="8" y="12" width="44" height="36" rx="3"/><path d="M8 24h44M8 36h44M23 12v36M38 12v36"/></svg><h5>Data</h5><p>A clinical-molecular dataset of patient samples.</p></div><div class="st"><span class="k">02</span><svg viewBox="0 0 60 60"><circle cx="14" cy="16" r="5"/><circle cx="14" cy="44" r="5"/><circle cx="46" cy="30" r="5"/><circle cx="30" cy="30" r="5"/><path d="M19 18l7 9M19 42l7-9M35 30h6"/></svg><h5>Model</h5><p>SVM, logistic regression and a neural network (Python and MATLAB).</p></div><div class="st"><span class="k">03</span><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/><circle cx="30" cy="30" r="11"/><path d="M30 8v8M30 44v8M8 30h8M44 30h8"/></svg><h5>Test</h5><p>Scored on 304 held-out samples the models never saw.</p></div><div class="st empty"></div></div></div><div class="proc rv"><div class="trk">Track B · treat</div><div class="rail"><i class="fill"></i><b class="dot"></b></div><div class="sts"><div class="st"><span class="k">01</span><svg viewBox="0 0 60 60"><path d="M24 8h12M26 8v16L12 48a3 3 0 0 0 3 4h30a3 3 0 0 0 3-4L34 24V8"/><path d="M18 40h24"/></svg><h5>Extract</h5><p>PhD scholars prepared a methanolic neem leaf extract.</p></div><div class="st"><span class="k">02</span><svg viewBox="0 0 60 60"><path d="M6 50h48"/><path d="M8 50l6-6 4 4 5-30 5 30 4-12 4 12 6-22 5 22 5-4"/></svg><h5>GC-MS</h5><p>20 compounds identified; I analysed the results.</p></div><div class="st"><span class="k">03</span><svg viewBox="0 0 60 60"><rect x="12" y="26" width="36" height="26" rx="4"/><path d="M20 26v-6a10 10 0 0 1 20 0v6M30 36v6"/></svg><h5>Dock</h5><p>Docked against KRAS (PDB 6VC8) in AutoDock 4.2.</p></div><div class="st"><span class="k">04</span><svg viewBox="0 0 60 60"><path d="M30 6l20 8v14c0 12-9 22-20 26C19 50 10 40 10 28V14z"/><path d="M22 30l6 6 11-12"/></svg><h5>Screen</h5><p>Drug-likeness and toxicity checked with SwissADME and ProTox 3.0.</p></div></div></div></div>
+<div class="blk full"><h4 class="rv">What I found</h4><div>
+<div class="nums">
+<div class="rv"><div class="viz"><svg class="gauge" viewBox="0 0 120 70"><path d="M10 62A50 50 0 0 1 110 62" stroke="rgba(239,232,218,.15)" stroke-width="10" fill="none" stroke-linecap="round"/><path class="ga" d="M10 62A50 50 0 0 1 110 62" pathLength="100" stroke="#E4703F" stroke-width="10" fill="none" stroke-linecap="round" style="--v:66"/><text x="10" y="70" fill="#8E897D" font-size="8" font-family="Space Grotesk">0.5</text><text x="98" y="70" fill="#8E897D" font-size="8" font-family="Space Grotesk">1.0</text></svg></div><b><span class="cnt" data-v="0.83" data-d="2">0</span></b><p>AUC on 304 held-out samples. 0.5 is a coin flip, 1.0 is perfect.</p></div>
+<div class="rv"><div class="viz"><div class="bar m" style="--h:69%"></div><div class="bar" style="--h:79%"></div><em class="vlg"><span>■</span> always "no cancer" 69%<br><span class="w">■</span> my model 79%</em></div><b><span class="ap">≈</span><span class="cnt" data-v="79">0</span>%</b><p>Held-out accuracy, against 69% for always guessing "no cancer".</p></div>
+<div class="rv"><div class="viz"><svg viewBox="0 0 200 60" style="width:200px;height:auto"><g font-family="Space Grotesk" font-size="11" letter-spacing=".5"><rect x="1" y="16" width="56" height="28" rx="14" fill="none" stroke="#E4703F" stroke-width="1.5"/><text x="29" y="34" text-anchor="middle" fill="#EFE8DA">SVM</text><rect x="66" y="16" width="62" height="28" rx="14" fill="none" stroke="rgba(239,232,218,.45)" stroke-width="1.2"/><text x="97" y="34" text-anchor="middle" fill="#EFE8DA">LogReg</text><rect x="137" y="16" width="62" height="28" rx="14" fill="none" stroke="rgba(239,232,218,.45)" stroke-width="1.2"/><text x="168" y="34" text-anchor="middle" fill="#EFE8DA">Neural</text></g></svg></div><b><span class="cnt" data-v="3">0</span></b><p>Machine-learning models built and compared: SVM, logistic regression and a neural network.</p></div>
+<div class="rv"><div class="viz"><svg class="fun" viewBox="0 0 200 70"><circle cx="8.0" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:0ms"/><circle cx="17.6" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:40ms"/><circle cx="27.2" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:80ms"/><circle cx="36.8" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:120ms"/><circle cx="46.4" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:160ms"/><circle cx="56.0" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:200ms"/><circle cx="65.6" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:240ms"/><circle cx="75.2" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:280ms"/><circle cx="84.8" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:320ms"/><circle cx="94.39999999999999" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:360ms"/><circle cx="104.0" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:400ms"/><circle cx="113.6" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:440ms"/><circle cx="123.19999999999999" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:480ms"/><circle cx="132.8" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:520ms"/><circle cx="142.4" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:560ms"/><circle cx="152.0" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:600ms"/><circle cx="161.6" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:640ms"/><circle cx="171.2" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:680ms"/><circle cx="180.79999999999998" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:720ms"/><circle cx="190.4" cy="10" r="3.2" fill="rgba(239,232,218,.6)" style="--d:760ms"/><path d="M4 20H196L112 56H88Z" fill="none" stroke="rgba(239,232,218,.25)"/><circle class="one" cx="100" cy="64" r="5" fill="#E4703F"/></svg></div><b><span class="cnt" data-v="20">0</span> <i>→</i> 1</b><p>Compounds found in neem leaf extract by GC-MS, docked down to one best lead.</p></div>
+<div class="rv"><div class="viz"><div class="en"><div class="tr"></div><i style="--x:68.7%"></i><span>0</span><span>−10 kcal/mol</span></div></div><b>−<span class="cnt" data-v="6.87" data-d="2">0</span></b><p>Best binding energy against KRAS, in kcal/mol (AutoDock 4.2).</p></div>
+<div class="rv"><div class="viz"><svg viewBox="0 0 150 60" style="width:150px;height:auto"><g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="30" r="22" stroke="#E4703F"/><path d="M20 30l7 7 13-14" stroke="#E4703F"/><circle cx="100" cy="30" r="22" stroke="rgba(239,232,218,.55)"/><path d="M90 30l7 7 13-14" stroke="#EFE8DA"/></g></svg></div><b><span class="cnt" data-v="2">0</span></b><p>Screens run on the lead: drug-likeness (SwissADME) and toxicity (ProTox 3.0).</p></div></div>
+<div class="chart rv" id="ch2"><div class="chh"><div><h5>Accuracy, tested fairly</h5><small>Hover a bar · held-out data is the fair test</small></div></div>
+<div class="bars3" id="bars3">
+<div class="g"><div class="b m" data-v="93" data-l="Neural net, training data: 93%"></div><span>Training<br><small>neural net</small></span></div>
+<div class="g"><div class="b" data-v="79" data-l="Held-out data: about 79%"></div><span>Held-out<br><small>never seen</small></span></div>
+<div class="g"><div class="b m2" data-v="69" data-l="Always guess no cancer: 69%"></div><span>Baseline<br><small>always "no"</small></span></div></div></div></div></div>
+<div class="blk"><h4 class="rv">Why it matters</h4><p class="lead scrub" id="scrub2">Routine patient data can point to colorectal cancer early. On samples it had never seen, the model beat the baseline, and the neem screen found a compound worth studying further against KRAS.</p></div>
+<a class="nextp rv" href="#" data-next="3"><span>Next in research</span><b>CRC Press chapter →</b></a>
+</div></div>
+<div class="case" id="case03"><a class="x" href="#" data-close>Close ✕</a><div class="cs">
+<div class="tag cr">Research · Conference poster · 2025</div>
+<h1><span class="ln"><span>Breast cancer</span></span><span class="ln"><span><i>biomarkers</i>, docked</span></span></h1>
+<div class="q cr">How does an approved HER2 drug sit in its target?</div>
+<div class="mg cr"><div><span>Role</span><b>First author · docking, analysis, poster</b></div><div><span>Where</span><b>CRCA 2025 · AIIMS Rishikesh · Poster P041</b></div><div><span>Topic</span><b>HER2 with lapatinib · molecular docking</b></div><div><span>Tools</span><b>AutoDock</b></div></div>
+<div class="cover cr" id="cover3"><canvas id="cv3"></canvas>
+<div class="cbt" id="cbt3"><button data-a="reset" class="on">Reset</button><button data-a="dock">Dock it for me</button></div>
+<span class="cl" id="cap3">Drag the drug into the pocket · illustration</span><span class="cr2" id="en3">— kcal/mol</span></div>
+<div class="tick"><div>HER2<i>✦</i>Lapatinib<i>✦</i>AutoDock<i>✦</i>Poster P041<i>✦</i>AIIMS Rishikesh<i>✦</i>First author<i>✦</i>HER2<i>✦</i>Lapatinib<i>✦</i>AutoDock<i>✦</i>Poster P041<i>✦</i>AIIMS Rishikesh<i>✦</i>First author<i>✦</i></div></div>
+<div class="blk rv"><h4>The question</h4><p class="lead">Lapatinib is an approved drug that blocks <i>HER2</i>, a protein that drives some breast cancers. I used molecular docking to see <i>how</i> it fits into HER2 and how strongly it is predicted to bind.</p></div>
+<div class="blk full"><h4 class="rv">How I did it</h4><div class="proc rv"><div class="rail"><i class="fill"></i><b class="dot"></b></div><div class="sts"><div class="st"><span class="k">01</span><svg viewBox="0 0 60 60"><circle cx="20" cy="30" r="12"/><path d="M38 22h14v16H38z"/><path d="M32 30h6"/></svg><h5>Pick the pair</h5><p>HER2, a protein that drives some breast cancers, and lapatinib, an approved drug that blocks it.</p></div><div class="st"><span class="k">02</span><svg viewBox="0 0 60 60"><path d="M10 16h40M10 30h40M10 44h40"/><circle cx="22" cy="16" r="4"/><circle cx="38" cy="30" r="4"/><circle cx="18" cy="44" r="4"/></svg><h5>Prepare</h5><p>Protein and drug structures readied for docking.</p></div><div class="st"><span class="k">03</span><svg viewBox="0 0 60 60"><rect x="12" y="26" width="36" height="26" rx="4"/><path d="M20 26v-6a10 10 0 0 1 20 0v6M30 36v6"/></svg><h5>Dock</h5><p>Docked in AutoDock and scored the predicted binding energy.</p></div><div class="st"><span class="k">04</span><svg viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="32" rx="3"/><path d="M22 40l-6 14M38 40l6 14M16 18h22M16 26h28M16 32h14"/></svg><h5>Present</h5><p>Poster P041 at CRCA 2025, AIIMS Rishikesh.</p></div></div></div></div>
+<div class="blk full"><h4 class="rv">At a glance</h4><div>
+<div class="nums">
+<div class="rv"><div class="viz"><div class="en"><div class="tr"></div><i style="--x:52%"></i><span>0</span><span>−10 kcal/mol</span></div></div><b>−<span class="cnt" data-v="5.20" data-d="2">0</span></b><p>Predicted binding energy of lapatinib in HER2, in kcal/mol, as reported on the poster.</p></div>
+<div class="rv"><div class="viz"><svg class="auth" viewBox="0 0 160 60"><circle cx="30" cy="30" r="18" fill="#E4703F"/><text x="30" y="35" text-anchor="middle" font-family="Space Grotesk" font-size="13" font-weight="600" fill="#140c08">AM</text><text x="58" y="35" font-family="Space Grotesk" font-size="12" fill="#8E897D" letter-spacing="1.5">FIRST AUTHOR</text></svg></div><b>1st</b><p>First author on the poster.</p></div>
+<div class="rv"><div class="viz"><div class="cal"><div><b>20</b><span>FEB</span></div><div><b>21</b><span>FEB</span></div></div></div><b>P041</b><p>My poster at CRCA 2025, AIIMS Rishikesh, 20–21 February 2025.</p></div></div></div></div>
+<div class="blk"><h4 class="rv">What it taught me</h4><p class="lead scrub" id="scrub3">My first research presented at a conference. Presenting it and answering questions taught me to explain every number clearly, which is how I build my work today.</p></div>
+<a class="nextp rv" href="#" data-next="1"><span>Next in research</span><b>Colorectal cancer thesis →</b></a>
+</div></div>
+<div class="case" id="case04"><a class="x" href="#" data-close>Close ✕</a><div class="cs">
+<div class="tag cr">Research · Book chapter · 2026</div>
+<h1><span class="ln"><span>Marine microbiomes and</span></span><span class="ln"><span><i>biogeochemical cycles</i></span></span></h1>
+<div class="q cr">How do ocean microbes keep the planet's elements moving?</div>
+<div class="mg cr"><div><span>Role</span><b>Co-author · data curation, diagrams, flowcharts</b></div><div><span>Published</span><b>CRC Press (Taylor &amp; Francis) · 1st edition · 2026</b></div><div><span>Book</span><b>Marine Microbiomes: Exploring Ecology, Biotechnology, and Environmental Impact</b></div><div><span>Chapter</span><b>Chapter 5 · Marine Microbiomes and Biogeochemical Cycles</b></div></div>
+<div class="btns cr"><a class="btn a mag" href="https://doi.org/10.1201/9781003509530-5" target="_blank" rel="noopener"><span>Read the chapter ↗</span></a><button class="btn mag" id="doi4" type="button"><span>Copy DOI</span></button></div>
+<div class="cover cr bookc" id="cover4">
+<div class="stage4"><div class="book" id="book4">
+<div class="pg right"><div class="pin"><small>Contents</small><h6>Marine Microbiomes</h6><ol class="toc" start="3"><li>Marine Algal and Fungal Ecosystems</li><li>The Mysterious World of Oceanic Viruses</li><li class="me"><span>Marine Microbiomes and Biogeochemical Cycles</span><em>Aryan Misra and co-authors</em></li><li>Symbiotic Relationships in Marine Microbial Communities</li><li>Discovery, Characterization, and Utilization of Marine Enzymes</li></ol><em>20 chapters · 236 pages · CRC Press, 2026</em></div></div>
+<div class="lid"><div class="fc"><small>CRC Press</small><h6>Marine<br>Microbiomes</h6><p>Exploring Ecology, Biotechnology, and Environmental Impact</p><svg viewBox="0 0 200 60" class="wv"><path d="M0 20q25-14 50 0t50 0 50 0 50 0M0 36q25-14 50 0t50 0 50 0 50 0M0 52q25-14 50 0t50 0 50 0 50 0"/></svg></div><div class="bc"><small>My part</small><ul><li>Data curation</li><li>Diagrams</li><li>Flowcharts</li></ul><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="38" stroke-dasharray="4 6"/><path class="a" d="M60 22a38 38 0 1 1-37 29"/><path d="M18 44l5 7 7-5" stroke="#E4703F"/><circle cx="60" cy="22" r="5" fill="#16201F"/><circle cx="98" cy="60" r="5" fill="#16201F"/><circle cx="60" cy="98" r="5" fill="#16201F"/><circle cx="22" cy="60" r="5" fill="#16201F"/></svg><em>illustration</em></div></div>
+</div></div>
+<div class="cbt" id="cbt4"><button data-a="open">Open the book</button><button data-a="close" class="on">Close</button></div>
+<span class="cl">Move your cursor to tilt it · illustration</span><span class="cr2">DOI 10.1201/9781003509530-5</span></div>
+<div class="tick"><div>CRC Press<i>✦</i>Taylor &amp; Francis<i>✦</i>Chapter 5<i>✦</i>Co-author<i>✦</i>2026<i>✦</i>CRC Press<i>✦</i>Taylor &amp; Francis<i>✦</i>Chapter 5<i>✦</i>Co-author<i>✦</i>2026<i>✦</i></div></div>
+<div class="blk rv"><h4>The question</h4><p class="lead">Microbes in the sea quietly move <i>carbon, nitrogen</i> and other elements between water, life and air. The chapter explains these cycles, and my job was to make the <i>data and visuals</i> behind it clear.</p></div>
+<div class="blk full"><h4 class="rv">How I did it</h4><div class="proc rv"><div class="rail"><i class="fill"></i><b class="dot"></b></div><div class="sts"><div class="st"><span class="k">01</span><svg viewBox="0 0 60 60"><rect x="10" y="10" width="40" height="40" rx="4"/><path d="M18 22h24M18 30h24M18 38h14"/></svg><h5>Curate</h5><p>Gathered and curated marine microbiome data for the chapter.</p></div><div class="st"><span class="k">02</span><svg viewBox="0 0 60 60"><path d="M12 48l6-2 26-26-4-4-26 26z"/><path d="M36 20l4 4"/><path d="M10 52h40"/></svg><h5>Draw</h5><p>Made the chapter's diagrams.</p></div><div class="st"><span class="k">03</span><svg viewBox="0 0 60 60"><rect x="8" y="8" width="16" height="12" rx="2"/><rect x="36" y="24" width="16" height="12" rx="2"/><rect x="8" y="40" width="16" height="12" rx="2"/><path d="M24 14h6v16h6M30 30v16h-6"/></svg><h5>Map</h5><p>Built flowcharts that walk the reader through each process.</p></div><div class="st"><span class="k">04</span><svg viewBox="0 0 60 60"><path d="M30 14C22 8 12 8 6 10v38c6-2 16-2 24 4 8-6 18-6 24-4V10c-6-2-16-2-24 4z"/><path d="M30 14v38"/></svg><h5>Publish</h5><p>Chapter 5 of a CRC Press book, 2026.</p></div></div></div></div>
+<div class="blk full"><h4 class="rv">At a glance</h4><div>
+<div class="nums">
+<div class="rv"><div class="viz"><svg viewBox="0 0 250 40" style="width:250px;height:auto"><g font-family="Space Grotesk" font-size="11" letter-spacing=".5" fill="#EFE8DA"><rect x="1" y="6" width="60" height="28" rx="14" fill="none" stroke="#E4703F" stroke-width="1.5"/><text x="31" y="24" text-anchor="middle">Data</text><rect x="70" y="6" width="80" height="28" rx="14" fill="none" stroke="#E4703F" stroke-width="1.5"/><text x="110" y="24" text-anchor="middle">Diagrams</text><rect x="159" y="6" width="90" height="28" rx="14" fill="none" stroke="#E4703F" stroke-width="1.5"/><text x="204" y="24" text-anchor="middle">Flowcharts</text></g></svg></div><b><span class="cnt" data-v="3">0</span></b><p>Parts I co-authored: data curation, diagrams and flowcharts.</p></div>
+<div class="rv"><div class="viz"><div class="chn"><b></b><b></b><b></b><b></b><b class="me">5</b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div><b>Ch. <span class="cnt" data-v="5">0</span> <small class="of">of 20</small></b><p>One of 20 chapters in an edited CRC Press book on marine microbiomes.</p></div>
+<div class="rv"><div class="viz"><div class="yr4"><span>2026</span></div></div><b><span class="cnt" data-v="2026">0</span></b><p>First edition, published by CRC Press (Taylor &amp; Francis).</p></div></div></div></div>
+<div class="blk"><h4 class="rv">What it taught me</h4><p class="lead scrub" id="scrub4">Working on a published book taught me to turn scattered data into clear visuals, the same skill I now use in my analytics work.</p></div>
+<a class="nextp rv" href="#" data-next="0"><span>Back to projects</span><b>Obesity drug race →</b></a>
+</div></div>
+<section class="rs" id="research"><div class="hd reveal"><h2>Research, <i>in print</i></h2><p>Published and presented work, oldest first. Each one opens in full.</p></div><div class="stk"><div class="pin"><div class="tr" id="rtr"><article class="rc"><div class="yr">2025</div><div class="ty"><span>Conference poster</span><b>Feb 2025</b></div><svg class="il" viewBox="0 0 120 84"><rect class="d" x="22" y="6" width="76" height="52" rx="3"/><path class="d" d="M32 18h36M32 26h56M32 34h44"/><path class="d a" d="M74 40l6-6 6 4 6-10"/><path class="d" d="M40 58l-10 22M80 58l10 22M60 58v22"/></svg><h3>Computational analysis of <i>breast cancer</i> biomarkers against its therapeutic interventions</h3><p class="vn">CRCA 2025 · AIIMS Rishikesh<br><span>Poster P041 · first author · 20–21 Feb 2025</span></p><div class="ft"><button class="pri" data-oc="2">View details →</button></div></article><article class="rc"><div class="yr">2025</div><div class="ty"><span>B.Tech thesis</span><b>2025</b></div><svg class="il" viewBox="0 0 120 84"><path class="d" d="M20 10h60a6 6 0 0 1 6 6v62H26a6 6 0 0 1-6-6z"/><path class="d" d="M26 78a6 6 0 0 1 0-12h60"/><path class="d" d="M34 54V20h40"/><path class="d a" d="M34 54c6-22 14-30 40-32"/></svg><h3>Machine learning for early detection of <i>colorectal cancer</i>, with neem compounds as treatment leads</h3><p class="vn">Lovely Professional University<br><span>AUC 0.83 on 304 held-out samples · docking against KRAS</span></p><div class="ft"><button class="pri" data-oc="1">View details →</button></div></article><article class="rc"><div class="yr">2026</div><div class="ty"><span>Book chapter</span><b>2026</b></div><svg class="il" viewBox="0 0 120 84"><path class="d" d="M60 16C48 8 30 8 14 12v60c16-4 34-4 46 4 12-8 30-8 46-4V12c-16-4-34-4-46 4z"/><path class="d" d="M60 16v60"/><path class="d" d="M24 26h24M24 34h24M24 42h18"/><path class="d a" d="M70 26h24M70 34h24M70 42h18"/></svg><h3>Marine microbiomes and <i>biogeochemical cycles</i></h3><p class="vn">Chapter 5 in <em>Marine Microbiomes</em>, CRC Press (Taylor &amp; Francis)<br><span>Co-author · data curation, diagrams, flowcharts</span></p><div class="ft"><button class="pri" data-oc="3">View details →</button><a href="https://doi.org/10.1201/9781003509530-5" target="_blank" rel="noopener">DOI ↗</a></div></article></div><div class="rrl" id="rrail"><i class="fl"></i></div></div></div></section>
+<section class="exp" id="experience"><div class="hd reveal"><h2>Experience, <i>so far</i></h2><p>Three things I have done outside the classroom: ran a small business, trained in a government lab, and taught girls who were out of school.</p></div>
+<div class="stack">
+<article class="xc" style="--i:0"><div class="xl"><div class="xn"><span>(01) · Side business</span><b>2022 – 2024</b></div>
+<h3>Collectibles <i>resale</i></h3><p class="xr">Sold through online collector groups</p>
+<p class="xd">My collecting hobby grew into a small business: I sold my surplus collectible figures to other collectors.</p>
+<ul><li>Priced each piece from live market values, then adjusted for rarity and demand.</li><li>Sourced mostly from Indian sellers, plus some imports via family and shared orders; always negotiated.</li><li>Hardest problem: delivering boxes in mint condition. Double boxing and bubble wrap, with packing material bought cheaply from scrapyards.</li><li>Stopped in 2024 to focus on my studies.</li></ul></div>
+<div class="xv"><div class="xs"><div><b><span class="ap">≈</span><span class="xcnt" data-v="40">0</span></b><span>figures sold</span></div><div><b><span class="ap">≈</span><span class="xcnt" data-v="30">0</span></b><span>orders</span></div><div><b><span class="ap">≈</span><span class="xcnt" data-v="40">0</span>%</b><span>profit margin</span></div></div>
+<div class="wf"><div class="c s"><div class="bar"></div><i class="dash" style="top:0"></i><div class="v">₹75,000</div><div class="l">Sales</div></div><div class="c k"><div class="bar"></div><i class="dash" style="top:60%"></i><div class="v">−₹45,000</div><div class="l">Costs</div></div><div class="c p"><div class="bar"></div><div class="v">₹30,000</div><div class="l">Profit</div></div></div>
+<div class="cap"><span>Approximate · costs include shipping</span><b>₹ over two years</b></div></div></article>
+
+<article class="xc" style="--i:1"><div class="xl"><div class="xn"><span>(02) · Practical trainee</span><b>June 2023</b></div>
+<h3>Central Research <i>Institute</i></h3><p class="xr">Kasauli, Himachal Pradesh · 1–30 June 2023</p>
+<p class="xd">A month of hands-on training in serotyping <span style="font-style:italic">E. coli</span> and <span style="font-style:italic">Salmonella</span>, the lab work that tells one strain from another.</p>
+<ul><li>Serotyped more than 30 bacterial isolates.</li><li>Prepared anti-O antisera across more than 10 serogroups.</li><li>Ran more than 25 subculture cycles.</li><li>Worked with an autoclave, biosafety cabinet, centrifuge and spectrophotometer; recorded results and reported them to seniors.</li></ul></div>
+<div class="xv"><div class="plate" id="plate"><div class="ct"><div><b><span class="xcnt" data-v="30">0</span>+</b><span>isolates serotyped</span></div></div></div>
+<div class="chips"><span><b>10+</b> serogroups</span><span><b>25+</b> subcultures</span><span><b>30</b> days</span></div>
+<div class="cap"><span>Illustration: one dot per isolate</span><b>CRI Kasauli</b></div></div></article>
+
+<article class="xc" style="--i:2"><div class="xl"><div class="xn"><span>(03) · Community project</span><b>2022</b></div>
+<h3>NARI, <i>teaching</i></h3><p class="xr">LPU Community Development Project · Jalandhar</p>
+<p class="xd">Free classes for girls aged 6 to 12 who were not in school, in a labourers' settlement in Jalandhar.</p>
+<ul><li>Taught three times a week for about a month, and talked families into letting the girls attend.</li><li>Ran a weekly food distribution, and visited an old-age home and a home for people with disabilities.</li><li>Brought in friends and family as volunteers; reached about 30–40 people in all.</li><li>With their families' help, 3 of the girls were enrolled in government schools.</li></ul></div>
+<div class="xv"><div class="xs"><div><b>7–8</b><span>girls taught</span></div><div><b>6–12</b><span>their ages</span></div><div><b><span class="ap">≈</span>30–40</b><span>people reached</span></div></div>
+<div class="calx"><div class="cw"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="cg" id="calg"></div>
+<div class="lg"><span><i class="c"></i>Class</span><span><i class="f"></i>Food distribution</span></div></div>
+<div class="cap"><span>Illustration: about a month, three classes a week</span><b>2022</b></div></div></article>
+</div></section>
+
+<section class="wins" id="wins"><div class="hd reveal"><h2>Wins, <i>on record</i></h2><p>A national exam rank, a consulting case competition and a medal.</p></div>
+<div class="wn"><span class="ix">(01)</span><div><div class="big">AIR <span class="wc" data-v="1894">0</span><small>of 20,048</small></div><div class="vz"><div class="tk100" id="tk100"><em>Top 9.5%</em></div></div></div>
+<div><h3>GATE 2025, <i>Biotechnology</i></h3><p>All India Rank 1,894 out of 20,048 candidates, in the top 9.5% nationally. Score 409.</p></div><span class="yr">2025</span></div>
+<div class="wn"><span class="ix">(02)</span><div><div class="big"><i>Round 2</i></div><div class="vz"><div class="rd"><span class="on">Round 1</span><i></i><span class="on">Round 2</span><i class="off"></i><span>Final</span></div></div></div>
+<div><h3>Consultathon 5.0, <i>BITS Pilani Goa</i></h3><p>A consulting case competition at BITS Pilani, Goa Campus. My team advanced to Round 2, one step from the final.</p></div><span class="yr">Oct 2026</span></div>
+<div class="wn"><span class="ix">(03)</span><div><div class="big"><i>Silver</i></div><div class="vz"><svg class="arc" viewBox="0 0 340 60"><line class="gr" x1="0" y1="56" x2="340" y2="56"/><path class="tr" d="M8 52 Q150 -22 300 52"/><g class="md"><circle cx="316" cy="40" r="11" fill="none" stroke="#E4703F" stroke-width="1.5"/><text x="316" y="44.5" text-anchor="middle" font-family="Space Grotesk" font-size="12" font-weight="600" fill="#E4703F">2</text></g><circle class="ball" r="6"/></svg></div></div>
+<div><h3>Shot put, <i>LPU sports meet</i></h3><p>Silver medal at the university sports meet.</p></div><span class="yr">2024</span></div>
+</section>
+<section class="skl" id="skills"><div class="hd reveal"><h2>Skills, <i>with proof</i></h2><p>Click any skill to see where I used it.</p></div>
+<div class="skg"><div class="sgs" id="sgs"></div>
+<aside class="prf" id="prf"><small>Where I used it</small><h3 id="pfN"></h3><span class="ct" id="pfC"></span><ul id="pfL"></ul><span class="ft">Links open the full page.</span></aside></div>
+<div class="certs reveal"><h4>Certificates · Coursera</h4>
+<div><b>Introduction to Data Analytics</b><span>IBM · 2024</span></div>
+<div><b>Python for Genomic Data Science</b><span>Johns Hopkins University · 2023</span></div>
+<div><b>Precision Medicine</b><span>University of Geneva · 2023</span></div></div>
+</section>
+<section class="ctc" id="contact"><div class="ey">Contact</div>
+<h2><span class="w">Let’s</span> <span class="w">turn</span> <span class="w">data</span><br><span class="w">into</span> <span class="w"><i>decisions.</i></span></h2>
+<p class="lead2">Open to internships and roles in healthcare analytics, consulting and bioinformatics. The quickest way to reach me is email.</p>
+<div class="mail"><a class="em" href="mailto:aryanmisra23@gmail.com"><span>aryanmisra23@gmail.com</span><span>aryanmisra23@gmail.com</span></a><button id="cpy">Copy email</button><a class="cvb" href="Aryan_Misra_CV.pdf" target="_blank" rel="noopener" download>Download CV ↓</a></div>
+<div class="soc">
+<a href="https://www.linkedin.com/in/misraaryan" target="_blank" rel="noopener"><span>LinkedIn<small>linkedin.com/in/misraaryan</small></span><i>↗</i></a>
+<a href="https://github.com/misraaryan" target="_blank" rel="noopener"><span>GitHub<small>github.com/misraaryan</small></span><i>↗</i></a>
+<a href="https://public.tableau.com/app/profile/aryan.misra" target="_blank" rel="noopener"><span>Tableau Public<small>public.tableau.com/app/profile/aryan.misra</small></span><i>↗</i></a>
+</div>
+<div class="big-name">Aryan Misra</div>
+</section>
+<footer class="ft2"><span>© 2026 Aryan Misra · New Delhi</span><span id="clock2">New Delhi</span><a href="#" id="totop">Back to top ↑</a></footer>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+$('name').innerHTML=[...'Aryan Misra'].map((c,i)=>`<span style="animation-delay:${.35+i*.045}s">${c==' '?'&nbsp;':c}</span>`).join('');
+// local time, a small award-site touch
+const tick=()=>{$('clock').textContent='New Delhi · '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,30000);
+// cursor
+const cur=$('cur');let mx=-999,my=-999,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+document.querySelectorAll('a').forEach(a=>{a.onmouseenter=()=>cur.classList.add('big');a.onmouseleave=()=>cur.classList.remove('big')});
+// data field -> bar chart
+const cv=$('cv'),ctx=cv.getContext('2d'),track=$('track');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=v=>Math.min(1,Math.max(0,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,L=(a,b,k)=>a+(b-a)*k;
+const BARS=[['China','total',257],['China','only',207],['India','total',46],['India','only',2]];
+const N=BARS.reduce((s,b)=>s+b[2],0)*2; // two dots per trial
+let W,H,dpr,dots=[],labels=[];
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const build=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const narrow=W<820, cols=narrow?6:12, x0=narrow?W*.1:W*.5, x1=narrow?W*.9:W*.94, base=narrow?H*.86:H*.8, maxH=narrow?H*.36:H*.58;
+ const rowsMax=Math.ceil(BARS[0][2]*2/cols), s=Math.min(maxH/rowsMax,(x1-x0)/(4*cols+2*2.2+cols*1.6)), bw=cols*s, gIn=s*2.2, gOut=cols*1.6*s;
+ dots=[];labels=[];let k=0,x=x0+gOut/2*0;
+ const xs=[x0,x0+bw+gIn,x0+2*bw+gIn+gOut,x0+3*bw+2*gIn+gOut];
+ BARS.forEach((b,bi)=>{const n=b[2]*2;for(let j=0;j<n;j++){const c=j%cols,r=Math.floor(j/cols);
+   dots.push({tx:xs[bi]+c*s+s/2,ty:base-r*s-s/2,sx:rnd(),sy:rnd(),ph:rnd()*6.28,sp:.2+rnd()*.5,d:rnd(),acc:b[0]=='India',dim:b[1]=='only',ox:0,oy:0,r:Math.max(1.2,s*.34)})}
+  labels.push([xs[bi]+bw/2,base,b])});
+ groups=[[xs[0],xs[1]+bw,'China'],[xs[2],xs[3]+bw,'India']];baseY=base;S=s;C=cols;
+};
+let groups=[],baseY=0,S=1,C=1;
+build();addEventListener('resize',build);
+let cur2=0,t0=performance.now();
+const target=()=>cl(-track.getBoundingClientRect().top/(track.offsetHeight-innerHeight));
+const frame=now=>{
+ const tg=target();cur2=reduce?tg:cur2+(tg-cur2)*.08;if(Math.abs(tg-cur2)<.0005)cur2=tg;const p=cur2,t=(now-t0)/1000;
+ cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;
+ ctx.clearRect(0,0,W,H);
+ const fade=ease(seg(p,.05,.3));
+ $('intro').style.opacity=1-fade;$('intro').style.transform=`translateY(${-fade*60}px)`;$('meta').style.opacity=1-fade;$('sc').style.opacity=1-seg(p,0,.08);
+ $('name').style.transform=`translateY(${ease(seg(p,.05,.4))*40}vh)`;
+ const fk=ease(seg(p,.6,.8));$('find').style.opacity=fk;$('find').style.transform=(W<820?'':'translateY(-50%) ')+`translateY(${(1-fk)*30}px)`;
+ $('marq').style.opacity=fk;
+ for(const d of dots){
+  const e=ease(seg(p,.15+d.d*.25,.42+d.d*.25));
+  // scatter: slow drifting field across the screen
+  let x=d.sx*W+Math.sin(t*d.sp+d.ph)*18, y=d.sy*H+Math.cos(t*d.sp*.8+d.ph)*14;
+  const dx=x-cx,dy=y-cy,dist=Math.hypot(dx,dy);if(dist<140&&e<1){const f=(1-dist/140)*40*(1-e);d.ox+=(dx/dist*f-d.ox)*.12;d.oy+=(dy/dist*f-d.oy)*.12}else{d.ox*=.92;d.oy*=.92}
+  x=L(x+d.ox,d.tx,e);y=L(y+d.oy,d.ty,e);
+  const a=L(d.acc?.85:.32,d.dim?.45:1,e);
+  ctx.fillStyle=d.acc?`rgba(228,112,63,${a})`:`rgba(239,232,218,${a})`;
+  ctx.beginPath();ctx.arc(x,y,L(1.3,d.r,e),0,6.283);ctx.fill();
+ }
+ // axis + labels
+ const lk=ease(seg(p,.6,.75));
+ if(lk>0){ctx.globalAlpha=lk;ctx.strokeStyle='rgba(239,232,218,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(groups[0][0]-10,baseY+6);ctx.lineTo(groups[1][1]+10,baseY+6);ctx.stroke();
+  ctx.font='500 13px Space Grotesk';ctx.textAlign='center';
+  groups.forEach(g=>{ctx.fillStyle=g[2]=='India'?'#E4703F':'#EFE8DA';ctx.fillText(g[2],(g[0]+g[1])/2,baseY+30)});
+  ctx.font='400 11px Space Grotesk';ctx.fillStyle='#8E897D';
+  labels.forEach(l=>{const h=Math.ceil(l[2][2]*2/C)*S;ctx.fillText(l[2][2]+(l[2][1]=='only'?' only':''),l[0],baseY-h-12)});
+  ctx.globalAlpha=1}
+ requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+}
+
+// ---------- SELECTED WORK ----------
+{
+const $=id=>document.getElementById(id);
+const K='#E9E2D3',A='#E4703F',sw='stroke="'+K+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const W=[
+ ['01','India in the <i>obesity drug</i> race','Python · SQL · Tableau<br>15,801 trials mapped','2026',
+  `<svg viewBox="0 0 120 80"><path d="M10 72H110" ${sw}/><rect x="18" y="12" width="16" height="60" ${sw}/><rect x="40" y="24" width="16" height="48" ${sw}/><rect x="72" y="61" width="16" height="11" fill="${A}"/><rect x="94" y="70" width="10" height="2" fill="${A}"/></svg>`,'ClinicalTrials.gov + CTRI'],
+ ['02','Early detection of <i>colorectal cancer</i> with ML','B.Tech thesis · LPU<br>AUC 0.83 on held-out data','2025',
+  `<svg viewBox="0 0 100 80"><rect x="14" y="6" width="68" height="68" ${sw}/><path d="M14 74L82 6" stroke="${K}" stroke-opacity=".35" stroke-dasharray="4 5" stroke-width="2"/><path d="M14 74C18 38 36 16 82 6" stroke="${A}" stroke-width="3" fill="none"/></svg>`,'ROC curve · SVM, neural net'],
+ ['03','Breast cancer <i>biomarkers</i>, docked','Conference poster · AIIMS Rishikesh<br>HER2 with lapatinib, AutoDock','2025',
+  `<svg viewBox="0 0 120 80"><g ${sw}><path d="M30 22l14-8 14 8v16l-14 8-14-8z"/><path d="M58 22l14-8 14 8v16l-14 8-14-8z"/><path d="M44 46v14l14 8"/></g><circle cx="72" cy="68" r="5" fill="${A}"/></svg>`,'Molecular docking'],
+ ['04','Marine microbiomes and <i>biogeochemical cycles</i>','Book chapter · CRC Press<br>Co-author, data curation and diagrams','2026',
+  `<svg viewBox="0 0 120 80"><g ${sw}><path d="M60 16C48 8 28 8 16 12V70C28 66 48 66 60 74Z"/><path d="M60 16C72 8 92 8 104 12V70C92 66 72 66 60 74Z"/><path d="M26 28H48M26 38H48M26 48H42M72 28H94M72 38H94"/></g><path d="M72 50H90" stroke="${A}" stroke-width="3"/></svg>`,'Taylor & Francis · 2026']];
+$('rows').innerHTML=W.slice(0,1).map((w,i)=>`<a class="row reveal" href="#" data-i="${i}" style="transition-delay:${i*.08}s"><span class="n">(${w[0]})</span><h3>${w[1]}</h3><span class="c">${w[2]}</span><span class="y">${w[3]}</span><div class="vis">${w[4].replace(/#E9E2D3/g,'#0B0D0B')}<small>${w[5]}</small><span class="open">Open project →</span></div></a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+// ---------- CASE STUDY open/close (all cases) ----------
+{
+const CASES={0:'case01',1:'case02',2:'case03',3:'case04'};const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const openFrom=(cs,clip)=>{cs.scrollTop=0;cs.classList.add('open');document.body.style.overflow='hidden';cs.style.zIndex=71;
+ cs.animate([{clipPath:clip},{clipPath:'inset(0% 0vw 0% 0vw)'}],{duration:reduce()?1:900,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'})};
+const open=(row,cs)=>{const b=row.getBoundingClientRect();openFrom(cs,`inset(${b.top/innerHeight*100}% 3.2vw ${(innerHeight-b.bottom)/innerHeight*100}% 3.2vw)`)};
+const close=(cs,keepBody)=>{const a=cs.animate([{clipPath:'inset(0% 0 0% 0)'},{clipPath:'inset(0% 0 100% 0)'}],{duration:reduce()?1:700,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+ a.onfinish=()=>{cs.classList.remove('open');cs.style.zIndex='';if(!keepBody)document.body.style.overflow=''}};
+document.querySelectorAll('.row').forEach(r=>r.addEventListener('click',e=>{e.preventDefault();const id=CASES[r.dataset.i];if(id)open(r,document.getElementById(id))}));
+window.openCase=(el,i)=>{const cs=document.getElementById(CASES[i]);if(cs)open(el,cs)};
+document.querySelectorAll('.case').forEach(cs=>{
+ cs.querySelector('[data-close]').onclick=e=>{e.preventDefault();close(cs)};
+ const nx=cs.querySelector('.nextp');nx.onclick=e=>{e.preventDefault();const id=CASES[nx.dataset.next];if(!id)return;const to=document.getElementById(id);
+  cs.style.zIndex=70;openFrom(to,'inset(100% 0 0% 0)');setTimeout(()=>{cs.classList.remove('open');cs.style.zIndex=''},950)}});
+document.querySelectorAll('.rc').forEach(c=>{const b=c.querySelector('[data-oc]');if(!b)return;c.addEventListener('click',e=>{if(e.target.closest('a[href^="http"]'))return;e.preventDefault();const id=CASES[b.dataset.oc];if(id)open(c,document.getElementById(id))})});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.case.open').forEach(cs=>close(cs))});
+}
+
+// ---------- CASE 01 motion: reveals, count-ups, pinned pipeline, chart toggle, scrubbed words, magnetic buttons ----------
+{
+const cs=document.getElementById('case01');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+ el.querySelectorAll('.cnt').forEach(c=>{const v=+c.dataset.v,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-k,3);c.textContent=Math.round(v*e).toLocaleString('en-IN');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ if(el.id==='ch')draw()}),{root:cs,threshold:.25});
+cs.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// chart
+const bars=[...cs.querySelectorAll('.bars2 .b')],tt=document.getElementById('tt');let mode='both',drawn=false;
+const draw=()=>{drawn=true;bars.forEach(b=>{const isT=b.classList.contains('t');const off=(mode=='total'&&!isT)||(mode=='home'&&isT);b.classList.toggle('off',off);b.style.height=Math.max(+b.dataset.v/257*100,.8)+'%'})};
+cs.querySelectorAll('#tg button').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.m;cs.querySelectorAll('#tg button').forEach(x=>x.classList.toggle('on',x==btn));if(drawn)draw()});
+bars.forEach(b=>{b.onmousemove=e=>{tt.textContent=b.dataset.l;tt.style.opacity=1;tt.style.transform=`translate(${e.clientX+14}px,${e.clientY-38}px)`};b.onmouseleave=()=>tt.style.opacity=0});
+// scrubbed words
+const sc=document.getElementById('scrub'),acc=['trial','site,','generic','semaglutide'];
+sc.innerHTML=sc.textContent.split(' ').map(w=>`<span class="${acc.includes(w)?'acc':''}">${w}</span> `).join('');const words=[...sc.querySelectorAll('span')];
+// pinned pipeline
+
+const onScroll=()=>{
+
+ const sr=sc.getBoundingClientRect(),sq=(cs.scrollTop+cs.clientHeight>=cs.scrollHeight-8)?1:Math.min(1,Math.max(0,(innerHeight*.9-sr.top)/(innerHeight*.42)));words.forEach((w,i)=>w.classList.toggle('lit',i/words.length<sq))};
+cs.addEventListener('scroll',onScroll,{passive:true});
+// magnetic buttons
+cs.querySelectorAll('.mag').forEach(m=>{m.onmousemove=e=>{const r=m.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;m.style.transform=`translate(${x*.25}px,${y*.35}px)`;m.firstChild.style.transform=`translate(${x*.12}px,${y*.12}px)`};m.onmouseleave=()=>{m.style.transform='';m.firstChild.style.transform=''}});
+new MutationObserver(()=>{if(!cs.classList.contains('open')){cs.querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)});bars.forEach(b=>b.style.height=0);drawn=false}else onScroll()}).observe(cs,{attributes:true,attributeFilter:['class']});
+}
+
+// ---------- CASE 01 cover: 1,580 dots form "15,801"; cursor pushes them; flow nodes light with steps ----------
+{
+const cs=document.getElementById('case01'),cv=document.getElementById('cvc'),cx=cv.getContext('2d');let W,H,pts=[],run=false,mx=-1e3,my=-1e3,t0=0;
+const build=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const o=document.createElement('canvas'),ox=o.getContext('2d');const OW=Math.round(W),OH=Math.round(H);o.width=OW;o.height=OH;ox.fillStyle='#fff';ox.font=`800 ${Math.min(W*.26,H*.62)}px "Bricolage Grotesque"`;ox.textAlign='center';ox.textBaseline='middle';ox.fillText('15,801',W/2,H*.47);
+ const data=ox.getImageData(0,0,OW,OH).data,cand=[];const st=Math.max(3,Math.round(W/300));for(let y=0;y<OH;y+=st)for(let x=0;x<OW;x+=st)if(data[(y*OW+x)*4+3]>128)cand.push([x,y]);
+ pts=[];const N=1580;for(let i=0;i<N;i++){const c=cand[Math.floor(i/N*cand.length)]||[W/2,H/2];pts.push({tx:c[0],ty:c[1],x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,a:i%11==0})}};
+const loop=()=>{if(!run)return;cx.clearRect(0,0,W,H);const t=(performance.now()-t0)/1000;
+ for(const p of pts){const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<12000){const f=(1-d2/12000)*2.2,d=Math.sqrt(d2)||1;p.vx+=dx/d*f;p.vy+=dy/d*f}
+  const k=t<.2?0:.045;p.vx+=(p.tx-p.x)*k;p.vy+=(p.ty-p.y)*k;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;
+  cx.fillStyle=p.a?'#E4703F':'rgba(239,232,218,.85)';cx.fillRect(p.x-1.3,p.y-1.3,2.6,2.6)}
+ requestAnimationFrame(loop)};
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-1e3});
+new MutationObserver(()=>{if(cs.classList.contains('open')){setTimeout(async()=>{try{await document.fonts.load('800 100px "Bricolage Grotesque"')}catch(e){}build();t0=performance.now();if(!run){run=true;loop()}},350)}else run=false}).observe(cs,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',()=>run&&build());
+const nds=[...cs.querySelectorAll('.flow .nd')],sts=[...cs.querySelectorAll('#psteps>div')];
+cs.addEventListener('scroll',()=>{const on=sts.filter(s=>s.classList.contains('on')).length;nds.forEach((n,i)=>n.classList.toggle('on',i<=on&&on>0))},{passive:true});
+}
+
+// ---------- CASE 02 motion ----------
+{
+const cs=document.getElementById('case02'),tt=document.getElementById('tt');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+ el.querySelectorAll('.cnt').forEach(c=>{const v=+c.dataset.v,dd=+(c.dataset.d||0),t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400),q=1-Math.pow(1-k,3);c.textContent=(v*q).toFixed(dd);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ if(el.id==='ch2')b3.forEach(b=>b.style.height=b.dataset.v+'%')}),{root:cs,threshold:.25});
+const b3=[...cs.querySelectorAll('.bars3 .b')];
+b3.forEach(b=>{b.onmousemove=e=>{tt.textContent=b.dataset.l;tt.style.opacity=1;tt.style.transform=`translate(${e.clientX+14}px,${e.clientY-38}px)`};b.onmouseleave=()=>tt.style.opacity=0});
+const sc=document.getElementById('scrub2'),acc=['early.','neem'];
+sc.innerHTML=sc.textContent.split(' ').map(w=>`<span class="${acc.some(a=>w.startsWith(a))?'acc':''}">${w}</span> `).join('');const words=[...sc.querySelectorAll('span')];
+cs.addEventListener('scroll',()=>{const sr=sc.getBoundingClientRect(),sq=(cs.scrollTop+cs.clientHeight>=cs.scrollHeight-8)?1:Math.min(1,Math.max(0,(innerHeight*.9-sr.top)/(innerHeight*.42)));words.forEach((w,i)=>w.classList.toggle('lit',i/words.length<sq))},{passive:true});
+// cover: 304 samples. states: 0 all mixed, 1 split by outcome
+const cv=document.getElementById('cv2'),cx=cv.getContext('2d'),cap=document.getElementById('cap2');let W,H,pts=[],state=0,run=false,mx=-1e3,my=-1e3,auto=[];
+const CAPS=['304 held-out samples the model never saw in training','210 without cancer · 94 with cancer',''];
+const rnd=(()=>{let s=11;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const layout=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const s=Math.min(W/44,H/16),order=[...Array(304).keys()].sort(()=>rnd()-.5);
+ if(!pts.length)for(let i=0;i<304;i++)pts.push({pos:i<94,caught:i<61,x:W/2,y:H/2,vx:0,vy:0});
+ pts.forEach((p,i)=>{const k=order.indexOf(i),c0=k%32,r0=Math.floor(k/32);p.a=[W/2+(c0-15.5)*s,H*.46+(r0-4.5)*s];
+  const idx=p.pos?i:i-94;if(p.pos){const c=idx%8,rr=Math.floor(idx/8);p.b=[W*.66+c*s,H*.78-rr*s]}else{const c=idx%15,rr=Math.floor(idx/15);p.b=[W*.2+c*s,H*.78-rr*s]}});
+ lab={neg:[W*.2+7*s,H*.78+s*1.6],pos:[W*.66+3.5*s,H*.78+s*1.6],s}};
+let lab={};
+const loop=()=>{if(!run)return;cx.clearRect(0,0,W,H);
+ for(const p of pts){const tg=state==0?p.a:p.b,dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<9000){const f=(1-d2/9000)*2,dd=Math.sqrt(d2)||1;p.vx+=dx/dd*f;p.vy+=dy/dd*f}
+  p.vx+=(tg[0]-p.x)*.05;p.vy+=(tg[1]-p.y)*.05;p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy;
+  const r=lab.s*.32;cx.beginPath();cx.arc(p.x,p.y,r,0,6.283);
+  if(state==0){cx.fillStyle='rgba(239,232,218,.7)';cx.fill()}
+  else if(!p.pos){cx.fillStyle='rgba(239,232,218,.35)';cx.fill()}
+  else if(state==1||p.caught){cx.fillStyle='#E4703F';cx.fill()}
+  else{cx.strokeStyle='#E4703F';cx.lineWidth=1.4;cx.stroke()}}
+ if(state>0){cx.font='500 13px Space Grotesk';cx.textAlign='center';cx.fillStyle='#8E897D';cx.fillText('No cancer · 210',lab.neg[0],lab.neg[1]);cx.fillStyle='#E4703F';cx.fillText(state==2?'Cancer · 94  (filled = caught)':'Cancer · 94',lab.pos[0],lab.pos[1])}
+ requestAnimationFrame(loop)};
+const set=s=>{state=s;cap.textContent=CAPS[s];cs.querySelectorAll('#cbt2 button').forEach(b=>b.classList.toggle('on',+b.dataset.s==s))};
+cs.querySelectorAll('#cbt2 button').forEach(b=>b.onclick=()=>{auto.forEach(clearTimeout);set(+b.dataset.s)});
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-1e3});
+new MutationObserver(()=>{if(cs.classList.contains('open')){setTimeout(()=>{layout();set(0);pts.forEach(p=>{p.x=W*rnd();p.y=H*rnd()});auto=[setTimeout(()=>set(1),2200)];if(!run){run=true;loop()}},350)}
+ else{run=false;auto.forEach(clearTimeout);cs.querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)});b3.forEach(b=>b.style.height=0)}}).observe(cs,{attributes:true,attributeFilter:['class']});
+cs.querySelectorAll('.rv').forEach(el=>io.observe(el));
+addEventListener('resize',()=>run&&layout());
+}
+
+// ---------- CASE 03 motion: drag-to-dock illustration ----------
+{
+const cs=document.getElementById('case03');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+ el.querySelectorAll('.cnt').forEach(c=>{const v=+c.dataset.v,dd=+(c.dataset.d||0),t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400),q=1-Math.pow(1-k,3);c.textContent=(v*q).toFixed(dd);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{root:cs,threshold:.25});
+const sc=document.getElementById('scrub3'),acc=['explain','clearly,'];
+sc.innerHTML=sc.textContent.split(' ').map(w=>`<span class="${acc.includes(w)?'acc':''}">${w}</span> `).join('');const words=[...sc.querySelectorAll('span')];
+cs.addEventListener('scroll',()=>{const sr=sc.getBoundingClientRect(),sq=(cs.scrollTop+cs.clientHeight>=cs.scrollHeight-8)?1:Math.min(1,Math.max(0,(innerHeight*.9-sr.top)/(innerHeight*.42)));words.forEach((w,i)=>w.classList.toggle('lit',i/words.length<sq))},{passive:true});
+const cv=document.getElementById('cv3'),cx=cv.getContext('2d'),cap=document.getElementById('cap3'),en=document.getElementById('en3');
+let W,H,run=false,lx=0,ly=0,vx=0,vy=0,drag=false,docked=0,auto,home,pocket,t0=0,ex=0,glow=0;
+const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ pocket=[W*.6,H*.52];home=[W*.18,H*.55]};
+const hex=(x,y,r,rot)=>{cx.beginPath();for(let i=0;i<6;i++){const a=rot+i*Math.PI/3;cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}cx.closePath();cx.stroke()};
+const ligand=(x,y,s,a)=>{cx.save();cx.translate(x,y);cx.rotate(a);cx.strokeStyle='#E4703F';cx.lineWidth=2.4;
+ const r=s*.085;[[-2.6,0],[-1.73,0],[0,.5],[1.73,0]].forEach(([u,v],i)=>{if(i==0)return;hex(u*r,v*r,r,Math.PI/6)});
+ cx.beginPath();cx.moveTo(-1.73*r-r,0);cx.lineTo(-3.4*r,0);cx.moveTo(1.73*r+r*.87,0);cx.lineTo(3.3*r,-.6*r);cx.stroke();
+ cx.fillStyle='#E4703F';[[-3.4,0],[3.3,-.6]].forEach(([u,v])=>{cx.beginPath();cx.arc(u*r,v*r,3.5,0,6.283);cx.fill()});cx.restore()};
+const protein=s=>{const [px,py]=pocket,R=s*.42;cx.lineWidth=1.6;
+ for(let i=0;i<26;i++){const a=Math.PI*1.18+i/25*Math.PI*1.64,rr=R*(1+.08*Math.sin(i*1.7));const x=px+Math.cos(a)*rr*1.25,y=py+Math.sin(a)*rr;
+  cx.strokeStyle=`rgba(239,232,218,${.3+.45*glow})`;cx.beginPath();cx.arc(x,y,s*.045,0,6.283);cx.stroke();
+  if(i){const b=Math.PI*1.18+(i-1)/25*Math.PI*1.64,r2=R*(1+.08*Math.sin((i-1)*1.7));cx.strokeStyle='rgba(239,232,218,.18)';cx.beginPath();cx.moveTo(px+Math.cos(b)*r2*1.25,py+Math.sin(b)*r2);cx.lineTo(x,y);cx.stroke()}}
+ cx.fillStyle='rgba(239,232,218,.5)';cx.font='500 12px Space Grotesk';cx.textAlign='center';cx.fillText('HER2 · binding pocket',px+R*.2,py-R*1.1-s*.05-14);
+ if(glow>0){const g=cx.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,`rgba(228,112,63,${.25*glow})`);g.addColorStop(1,'rgba(228,112,63,0)');cx.fillStyle=g;cx.beginPath();cx.arc(px,py,R,0,6.283);cx.fill()}};
+const loop=()=>{if(!run)return;const t=(performance.now()-t0)/1000,s=Math.min(W*.5,H*.8);cx.clearRect(0,0,W,H);
+ if(!drag){const tg=docked?pocket:[home[0],home[1]+Math.sin(t*1.3)*10];vx+=(tg[0]-lx)*.03;vy+=(tg[1]-ly)*.03;vx*=.85;vy*=.85;lx+=vx;ly+=vy}
+ const near=Math.hypot(lx-pocket[0],ly-pocket[1])<s*.12;
+ if(drag&&near&&!docked){docked=1;drag=false;done()}
+ glow+=((docked?1:0)-glow)*.06;protein(s);ligand(lx,ly,s,docked?0:Math.sin(t)*.25);
+ if(!docked){cx.fillStyle='rgba(239,232,218,.55)';cx.font='500 12px Space Grotesk';cx.textAlign='center';cx.fillText('Lapatinib · drag me',lx,ly+s*.13)}
+ requestAnimationFrame(loop)};
+const done=()=>{cap.textContent='Docked · lapatinib in HER2, predicted binding energy (poster P041) · illustration';const t1=performance.now();
+ const f=n=>{const k=Math.min(1,(n-t1)/1200),q=1-Math.pow(1-k,3);en.textContent='−'+(5.2*q).toFixed(2)+' kcal/mol';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+ cs.querySelectorAll('#cbt3 button').forEach(b=>b.classList.toggle('on',b.dataset.a=='dock'))};
+const reset=()=>{docked=0;glow=0;lx=home[0];ly=home[1];vx=vy=0;en.textContent='— kcal/mol';cap.textContent='Drag the drug into the pocket · illustration';
+ cs.querySelectorAll('#cbt3 button').forEach(b=>b.classList.toggle('on',b.dataset.a=='reset'));clearTimeout(auto);auto=setTimeout(()=>{if(!docked&&!drag){docked=1;done()}},6000)};
+cs.querySelectorAll('#cbt3 button').forEach(b=>b.onclick=()=>{if(b.dataset.a=='reset')reset();else if(!docked){docked=1;done()}});
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e);if(!docked&&Math.hypot(x-lx,y-ly)<90){drag=true;cv.setPointerCapture(e.pointerId);clearTimeout(auto)}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pos(e);lx=x;ly=y});
+cv.addEventListener('pointerup',()=>{drag=false});
+new MutationObserver(()=>{if(cs.classList.contains('open')){setTimeout(()=>{size();reset();t0=performance.now();if(!run){run=true;loop()}},350)}
+ else{run=false;clearTimeout(auto);cs.querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)})}}).observe(cs,{attributes:true,attributeFilter:['class']});
+cs.querySelectorAll('.rv').forEach(el=>io.observe(el));addEventListener('resize',()=>run&&size());
+}
+
+// ---------- CASE 04 motion: tilting book that opens ----------
+{
+const cs=document.getElementById('case04'),book=document.getElementById('book4'),cov=document.getElementById('cover4');let auto;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+ el.querySelectorAll('.cnt').forEach(c=>{const v=+c.dataset.v,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400),q=1-Math.pow(1-k,3);c.textContent=Math.round(v*q);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{root:cs,threshold:.25});
+const sc=document.getElementById('scrub4'),acc=['clear','visuals,'];
+sc.innerHTML=sc.textContent.split(' ').map(w=>`<span class="${acc.includes(w)?'acc':''}">${w}</span> `).join('');const words=[...sc.querySelectorAll('span')];
+cs.addEventListener('scroll',()=>{const sr=sc.getBoundingClientRect(),sq=(cs.scrollTop+cs.clientHeight>=cs.scrollHeight-8)?1:Math.min(1,Math.max(0,(innerHeight*.9-sr.top)/(innerHeight*.42)));words.forEach((w,i)=>w.classList.toggle('lit',i/words.length<sq))},{passive:true});
+const setOpen=o=>{book.classList.toggle('open',o);cs.querySelectorAll('#cbt4 button').forEach(b=>b.classList.toggle('on',(b.dataset.a=='open')==o))};
+cs.querySelectorAll('#cbt4 button').forEach(b=>b.onclick=()=>{clearTimeout(auto);setOpen(b.dataset.a=='open')});
+book.onclick=()=>{clearTimeout(auto);setOpen(!book.classList.contains('open'))};
+cov.addEventListener('pointermove',e=>{const r=cov.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;book.style.transform=`rotateY(${x*28+(book.classList.contains('open')?18:-14)}deg) rotateX(${-y*18}deg)`});
+cov.addEventListener('pointerleave',()=>book.style.transform='');
+const btn=document.getElementById('doi4');btn.onclick=()=>{const d='10.1201/9781003509530-5';(navigator.clipboard?.writeText(d)||Promise.reject()).then(()=>{btn.firstChild.textContent='Copied ✓'},()=>{btn.firstChild.textContent=d});setTimeout(()=>btn.firstChild.textContent='Copy DOI',2200)};
+new MutationObserver(()=>{if(cs.classList.contains('open')){setOpen(false);clearTimeout(auto);auto=setTimeout(()=>setOpen(true),1600)}else{clearTimeout(auto);cs.querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)})}}).observe(cs,{attributes:true,attributeFilter:['class']});
+cs.querySelectorAll('.rv').forEach(el=>io.observe(el));
+cs.querySelectorAll('.mag').forEach(m=>{m.onmousemove=e=>{const r=m.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;m.style.transform=`translate(${x*.25}px,${y*.35}px)`};m.onmouseleave=()=>m.style.transform=''});
+}
+
+// ---------- EXPERIENCE: stacking cards, visuals start when a card arrives ----------
+{
+const cards=[...document.querySelectorAll('.xc')];
+// petri plate: 32 colonies scattered, a few in accent
+const pl=document.getElementById('plate');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let n=0,k=0;n<32&&k<999;k++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd())*.4,x=50+Math.cos(a)*r*100,y=50+Math.sin(a)*r*100;if(Math.hypot(x-50,y-50)<17)continue;const i=document.createElement('i'),z=6+rnd()*9;i.style.cssText=`left:${x}%;top:${y}%;width:${z}px;height:${z}px;margin:${-z/2}px 0 0 ${-z/2}px;transition-delay:${(n*.045).toFixed(2)}s`;if(n%6==2)i.className='t';pl.appendChild(i);n++}
+// calendar: 4 weeks, classes Mon/Wed/Fri, food distribution once a week
+const cg=document.getElementById('calg');let d=0;for(let w=0;w<4;w++)for(let j=0;j<7;j++){const i=document.createElement('i');if(j==0||j==2||j==4)i.className='c';if(j==6)i.className='f';i.style.setProperty('--d',d++);cg.appendChild(i)}
+const arrive=c=>{c.classList.add('in');
+ c.querySelectorAll('.xcnt').forEach(el=>{const v=+el.dataset.v,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+};
+const xo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){arrive(e.target);xo.unobserve(e.target)}}),{threshold:.45});
+cards.forEach(c=>xo.observe(c));
+// as the next card slides over, the one underneath shrinks and dims
+const onS=()=>{cards.forEach((c,j)=>{const nx=cards[j+1];if(!nx){c.style.transform='';c.style.filter='';c.style.opacity='';return}
+ const r=nx.getBoundingClientRect(),top=parseFloat(getComputedStyle(nx).top),h=innerHeight;const p=Math.max(0,Math.min(1,1-(r.top-top)/(h*.8)));
+ const q=Math.max(0,Math.min(1,(top-r.top)/50));c.style.transform=`scale(${1-p*.06})`;c.style.filter=`brightness(${1-p*.6})`;c.style.opacity=1-q})};
+addEventListener('resize',onS);
+addEventListener('scroll',onS,{passive:true});onS();
+}
+
+{const nv=document.querySelector('nav');const f=()=>nv.classList.toggle('sc',scrollY>innerHeight*.5);addEventListener('scroll',f,{passive:true});f()}
+
+// ---------- RESEARCH: vertical scroll drives a horizontal timeline ----------
+{
+const sec=document.querySelector('#research .stk'),tr=document.getElementById('rtr'),rail=document.getElementById('rrail'),fl=rail.querySelector('.fl');
+const cards=[...tr.children],labels=['Feb 2025','2025','2026'];
+const tks=labels.map((l,j)=>{const t=document.createElement('div');t.className='tk';t.style.left=(j/(labels.length-1)*100)+'%';t.innerHTML='<i></i><span>'+l+'</span>';rail.appendChild(t);return t});
+const mobile=()=>innerWidth<=900;
+const f=()=>{if(mobile()){tr.style.transform='';cards.forEach(c=>c.classList.add('seen'));return}
+ const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/tot));
+ const lc=cards[cards.length-1],max=Math.max(0,lc.offsetLeft+lc.offsetWidth+innerWidth*.032-innerWidth);tr.style.transform=`translateX(${-p*max}px)`;
+ fl.style.width=(p*100)+'%';
+ const k=Math.round(p*(cards.length-1));
+ cards.forEach((c,j)=>{const b=c.getBoundingClientRect();if(b.left<innerWidth*.85&&r.top<innerHeight*.6)c.classList.add('seen');c.classList.toggle('on',j===k&&r.top<innerHeight*.3)});
+ tks.forEach((t,j)=>t.classList.toggle('on',p>=j/(labels.length-1)-.001&&r.top<innerHeight*.3))};
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+rail.addEventListener('click',e=>{const t=e.target.closest('.tk');if(!t)return;const j=tks.indexOf(t);scrollTo({top:sec.offsetTop+(sec.offsetHeight-innerHeight)*j/(labels.length-1),behavior:'smooth'})});
+}
+
+// ---------- WINS ----------
+{
+const tk=document.getElementById('tk100');tk.insertAdjacentHTML('beforeend',Array.from({length:100},(_,i)=>`<i class="${i<10?'t':''}" style="transition-delay:${i*8}ms"></i>`).join(''));
+const st=document.createElement('style');st.textContent=Array.from({length:12},(_,i)=>`#mo12 i:nth-child(${i+1}):after{transition-delay:${.25+i*.09}s}`).join('');document.head.appendChild(st);
+const fmt=v=>v.toLocaleString('en-IN');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+ e.target.querySelectorAll('.wc').forEach(c=>{const v=+c.dataset.v,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1500),q=1-Math.pow(1-k,3);c.textContent=fmt(Math.round(v*q));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.35});
+document.querySelectorAll('.wn').forEach(el=>io.observe(el));
+}
+
+// ---------- SKILLS ----------
+{
+const P={ob:['Obesity drug race',0],th:['Colorectal cancer thesis',1],po:['Breast cancer poster',2],ch:['CRC Press chapter',3]};
+const G=[
+ ['Data','analytics',[
+  ['Python','Pandas, NumPy',[['ob','A reproducible pipeline over 15,801 + 930 trial records.'],['th','Machine-learning models on 304 held-out samples.']]],
+  ['SQL','SQLite',[['ob','15 queries on a 5-table database, one per business question.']]],
+  ['Tableau','Dashboards',[['ob','A 5-chart dashboard, published on Tableau Public.']]],
+  ['Machine learning','SVM, logistic regression, neural networks',[['th','Three models built and compared. AUC 0.83 on held-out data.']]]]],
+ ['Bioinformatics','& drug discovery',[
+  ['Molecular docking','AutoDock',[['th','Neem compounds docked against KRAS: best −6.87 kcal/mol.'],['po','Lapatinib docked into HER2 for the CRCA 2025 poster.']]],
+  ['ADMET screening','SwissADME, ProTox 3.0',[['th','Drug-likeness and toxicity screens on the lead compound.']]],
+  ['GC-MS interpretation','Compound identification',[['th','20 compounds identified from neem leaf extract.']]],
+  ['Biopython','Sequence data',[['x','M.Tech coursework, and the Johns Hopkins course below.']]],
+  ['Structure tools','PyMOL, Discovery Studio, LigPlot+',[['x','Viewing and analysing docked protein–drug poses.']]],
+  ['Scientific figures','BioRender, ChemDraw, MarvinSketch',[['x','Research figures and chemical structures.']]]]],
+ ['Lab','work',[
+  ['Serotyping','E. coli, Salmonella',[['cri','30+ bacterial isolates serotyped at CRI Kasauli.']]],
+  ['Bacterial culture','Subculture',[['cri','25+ subculture cycles over a month of training.']]],
+  ['Lab equipment','Autoclave, biosafety cabinet, centrifuge, spectrophotometer',[['cri','Used throughout my training at CRI Kasauli.']]]]],
+ ['Business','sense',[
+  ['Pricing','Market values',[['biz','Priced each figure from live market values, then rarity and demand.']]],
+  ['Negotiation','Sourcing',[['biz','Sourced from Indian sellers and imports; always negotiated.']]],
+  ['Case solving','Consulting',[['con','Consultathon 5.0, BITS Pilani Goa: advanced to Round 2.']]]]]];
+const X={x:null,cri:['Experience · CRI Kasauli','#experience'],biz:['Experience · Collectibles resale','#experience'],con:['Wins · Consultathon 5.0','#wins']};
+const box=document.getElementById('sgs');
+box.innerHTML=G.map((g,gi)=>`<div class="sgr"><h4>${g[0]}<b>${g[1]}</b></h4><div class="chs">${g[2].map((k,ki)=>`<button data-g="${gi}" data-k="${ki}" style="transition-delay:${(gi*4+ki)*45}ms">${k[0]}</button>`).join('')}</div></div>`).join('');
+const N=document.getElementById('pfN'),C=document.getElementById('pfC'),L=document.getElementById('pfL');
+const show=(gi,ki)=>{const k=G[gi][2][ki];N.textContent=k[0];C.textContent=k[1];
+ L.innerHTML=k[2].map(([w,t],j)=>{if(P[w])return `<li style="animation-delay:${j*90}ms"><b>${P[w][0]}</b>${t}<br><a href="#" data-p="${P[w][1]}">View details →</a></li>`;
+  if(X[w])return `<li style="animation-delay:${j*90}ms"><b>${X[w][0]}</b>${t}<br><a href="${X[w][1]}">Go to section →</a></li>`;
+  return `<li style="animation-delay:${j*90}ms">${t}</li>`}).join('');
+ box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.g==gi&&+b.dataset.k==ki));document.querySelector('#prf .ft').hidden=!L.querySelector('a')};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.g,+b.dataset.k)});
+box.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b&&matchMedia('(hover:hover)').matches)show(+b.dataset.g,+b.dataset.k)});
+L.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a)return;e.preventDefault();window.openCase&&window.openCase(a,+a.dataset.p)});
+show(0,1);
+const sk=document.getElementById('skills');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sk.classList.add('in');io.disconnect()}}),{threshold:.15});io.observe(sk);
+}
+
+// ---------- CONTACT ----------
+{
+const c=document.getElementById('contact');c.querySelectorAll('h2 .w').forEach((w,i)=>w.style.transitionDelay=(i*70)+'ms');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){c.classList.add('in');io.disconnect()}}),{threshold:.25});io.observe(c);
+const b=document.getElementById('cpy');b.onclick=async()=>{const t='aryanmisra23@gmail.com';try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove()}b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy email';b.classList.remove('ok')},1800)};
+const k2=document.getElementById('clock2');const t2=()=>{k2.textContent='Local time · '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST'};t2();setInterval(t2,30000);
+document.getElementById('totop').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
+}
+
+// ---------- CV download (inside the Claude viewer use the downloads capability; elsewhere the plain link works) ----------
+{
+const a=document.querySelector('.cvb');
+if(a&&window.claude&&typeof window.claude.use==='function'){
+ let dl=null;window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+ a.addEventListener('click',async e=>{if(!dl)return;e.preventDefault();const t=a.textContent;
+  try{const buf=await (await fetch(a.getAttribute('href'))).arrayBuffer();await dl.save({filename:'Aryan_Misra_CV.pdf',data:buf});a.textContent='Saved ✓'}
+  catch(err){a.textContent=(err&&err.code==='declined')?t:'Try again'}
+  setTimeout(()=>{a.textContent=t},2000)});
+}
+}
+</script></body></html>
