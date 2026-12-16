@@ -1077,15 +1077,4 @@ const k2=document.getElementById('clock2');const t2=()=>{k2.textContent='Local t
 document.getElementById('totop').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
 }
 
-// ---------- CV download (inside the Claude viewer use the downloads capability; elsewhere the plain link works) ----------
-{
-const a=document.querySelector('.cvb');
-if(a&&window.claude&&typeof window.claude.use==='function'){
- let dl=null;window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
- a.addEventListener('click',async e=>{if(!dl)return;e.preventDefault();const t=a.textContent;
-  try{const buf=await (await fetch(a.getAttribute('href'))).arrayBuffer();await dl.save({filename:'Aryan_Misra_CV.pdf',data:buf});a.textContent='Saved ✓'}
-  catch(err){a.textContent=(err&&err.code==='declined')?t:'Try again'}
-  setTimeout(()=>{a.textContent=t},2000)});
-}
-}
 </script></body></html>
